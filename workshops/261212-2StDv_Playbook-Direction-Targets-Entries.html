@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2StDv Playbook: Direction, Targets, Entries</title>
+<meta name="description" content="MarketEye Saturday Q&amp;A recap: use the VWAP 2 StDv bands for direction, size targets for larger and smaller trend trades, and enter with Easy as 1-2-3. Bonus: Three White Soldiers, from HTF pattern to LTF entry.">
+<meta property="og:title" content="The 2StDv Playbook: Direction, Targets, Entries">
+<meta property="og:description" content="MarketEye Saturday Q&amp;A recap: use the VWAP 2 StDv bands for direction, size targets for larger and smaller trend trades, and enter with Easy as 1-2-3. Bonus: Three White Soldiers, from HTF pattern to LTF entry.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm mentor, a trader's desk notebook. Clear, no hype.
+   IDEA: two charts side by side: the big picture sets the plan, the small chart sets the price
+   COLOUR and TYPE: MarketEye navy, cyan accent, royal blue CTA; Orbitron / Exo 2 / DM Sans
+   LAYOUT: single reading column up to 860px, wide figures, sticky section links on desktop */
+:root{color-scheme:dark;--bg:#0D1117;--sf:#131E2B;--sf2:#0F1923;--bd:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--cy:#38BDF8;--rb:#2563EB;--up:#22C55E;--dn:#EF4444}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3.2vw,32px);color:#F8FAFC}
+h3{font-size:19px;color:var(--cy);margin-top:1.4em}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--cy)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--bd)}
+figure{margin:28px 0;background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:16px}
+figure svg{display:block;width:100%;height:auto}
+@media(max-width:640px){figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}figure .sc svg{min-width:600px}}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.hero{padding:clamp(36px,6vw,72px) 0 24px;background:radial-gradient(ellipse at 80% 0%,rgba(56,189,248,.14),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(37,99,235,.14),transparent 55%)}
+.brand{font-family:Orbitron,sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--cy);margin-bottom:18px}
+.brand span{color:var(--ink)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);color:#F8FAFC;margin-bottom:14px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:20px}
+.lead{font-size:19px;max-width:66ch}
+
+.nav{position:relative;z-index:5;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-block:1px solid var(--bd)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,18px);max-width:1000px;margin:0 auto}
+.nav a{flex:none;font:600 14px "Exo 2",sans-serif;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--sf)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+
+.take{background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--cy);border-radius:12px;padding:22px 24px;margin-top:8px}
+.take h3{margin:0 0 10px}
+.take ul{margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.card h4{font:700 16px "Exo 2",sans-serif;margin:0 0 8px;color:#F8FAFC}
+.card p{margin:0;color:#CBD5E1;font-size:16px}
+.tag{display:inline-block;font:700 12px "Exo 2",sans-serif;padding:3px 9px;border-radius:999px;margin-bottom:10px;background:rgba(56,189,248,.14);color:var(--cy)}
+
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px 18px 16px 58px;position:relative;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:rgba(56,189,248,.16);color:var(--cy);font:700 14px "Exo 2",sans-serif;display:grid;place-items:center}
+
+.quote{border-left:3px solid var(--rb);padding:6px 0 6px 18px;color:#CBD5E1;font-style:italic;margin:20px 0}
+
+.mist{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.mist li{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:0}
+.mist strong{color:#FCA5A5}
+
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--cy);flex:none}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.check input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.prog{color:var(--mut);font-size:14px;margin-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font:700 13px "Exo 2",sans-serif;color:var(--mut)}
+td:first-child{font-family:"Exo 2",sans-serif;font-weight:700;color:var(--cy);white-space:nowrap;width:90px}
+@media(max-width:600px){table{font-size:14px}}
+
+footer{border-top:1px solid var(--bd);padding:36px 0 48px;color:var(--mut);font-size:14px}
+footer .brand{margin-bottom:10px}
+</style>
+</head>
+<body>
+<style>
+.mark{display:block;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAABOCAMAAADPazWNAAABgFBMVEVPmdU5VZs4Vps4V5xTp9tEbKpGbapVqdtFb61Sqd1gzOo4YKZhx/Jl0PY0MoU4N6Y3fsE8g8QydMo/vb9EbKtiy/RVVVU8i8olIXQyLoJKi7r///83fsEzL4NNhb1MgrtSaudMg707bn8veMA5gMJVAFWq//8AAABiyvRKl9IsarNRpdlat+hGi8hn1v0uc7o1NohVqv5/f/88frxUValSq+I4R5ExecIA//9///9DZ6g7g8YAAP9Jd7NVqqoAf389VppiyvQsabNewe5+vv4+Pn5ImNNhyfNNg7xPpdpZt+craLJiy/RHlc9jy/ZizPUuc7h/f38scrkAVapImNE8jMwAAH9OpdtDishCishBW6MzmcxNpNhV//8sabJCichGltBbuedgu+oyLoMta7Mscrktc7piyfM1No8yer1KlNVh0vcAf/9dxO8weL1Klc8/v/80NYY9hMY0NYYzR5E+hMVbuuhcu+liyfM0N4c0NoY1OIg4SJE7XKJLl884RpDW2OVJAAAAgHRSTlMfpF0c3F4kZJ6XENOL32cLRk8VBNJMAyIQnRcB3dBfoAXZBqffAwMA/f38/f38/fz8AwIFA/39/QEC/fwB/QMC/C4p/AQEKUf9LS5Ji0gZt0YCJQNoEQJHSK/+BRgDEY/cGf38mJiu0Q1nDiMCMtyuBI6aURGuRodyLa/L0PyKbyAckS8AABZTSURBVHja7Z2JQ9PY1sDTBSggOgIqyzfOzPuW29IF2qaQ1tgWpCAoYFGLIqAg86gMuOLC/q9/527JTZqkibYqvp6BEdq0Dfn1nHvWWwnZi5qcJv9uzq10nJ2dvTk7e97xRJLIbekUaslFEMn2nnIf/v/8p8/BKJEIlnj87t3+UFs7xi+rrct3cQFnkwjlJzuDsa2tjAD37t3bRPpDmHGpdf0uKOAU4N3/EtwKxzTdpXwp3ts5+OpvkxGSW1fwAgJW1hGavL8V3gqKtlnkS6W/7QAVCq1reNEAg/ZOLoXDsVjURn2pjBRzuW5/y05fNMBKEkn3Md466ps7LRaL/au+QMtMXyjAWYRmd8Jbovra4sVyWvQjteVOXxjA6yhJ1NfsXNWYZy7j40VfBbUW4gsCeBrN73C8LtQX8GLxlVCldSUvAuBp9ElbfUX1vRuPC4hPi0a+4+Mn1QtCWJ3GojT4WQtv+/repi8A4Leoo3b1hW9Ia4TamIS6T1dzqwa8IMcHrXX45wc8DXxN6guA/6KJSV0CAb+vuCriHRsbPypcAF9aQYuXLn3+fGkTNVKHU2im8+ys81HqZwdM+Bpjo/hff7TL5G9A7e1ySZbT6RK5NgF/d1HgC/LOMR5ep+LuumbpwdmG/61ZNB/GMo8a+dxp9CiWyWQiz5BqlRJ0K6lmA+5Dn7YMqY1IPHgTLyzpPwFvqL8Nldk6JpfAaa74fQJekA9u4mHVlUY0SwAwOJCxOw0HnIlEoi+eIfVn1uA8kkS+gPfpE1IVVFJoKpQLbRhOv4DV1X+i4wWpqhU7qouzRK4turCNWTR5jRw8iZSLDlhBMwuiPLGVqwtSw/9cA+BCeVOIfePxSBDwKnkVv2rb7Vx7bVlBLqCBc5HwkZ0Kp9BkgspStq6VTvKDe3ZQ9qIDTqI3mUg9iROJfETpZgLuQ51bovp2tKOyTN6DgdDt/gAKWJgfuP/wWFBhOyOdQothKon7aLqOfVY2exL02KVmAY59T8AWLGvkFkj8fVMBJ1HHlqi+Q9hmY77l9tDtXMDutSHB8U4H/LuNjdYBhxNfnK+tklxfSoR/TcBxBwHAz5sJOKWsibHR8+v8xUoolMu12b90QUWXOd+XY5etPWkBcDgxC9G2vUyj+4lw+JfVYAfUzTXRedSZ0V/7JlJS3AgD35DplZU8hDCKrsQfGN+XY4OoUqkHODGJy5G2J/MlEf41AdtoLrXPzTbReTQnpDaGtFeSUTtkJgPqnqnXg0S2w+yGKiX8EgCPDSAeS1kCxvASPYu2gdA0mk3w434lwM+lx4/hy1n+bGKYlEVvoizxHI+3owC/r5zuz+V8BtcJVuYuaXZ2sgtpilgFK/0S8wUbffmDhZXmgL9Qwktvk4qNA72foEdgO80Bp9ad0gPryeHahTxvk0moC5gemNefKWubllBNgCMvniV7xSPyOuAzD8nyvULBsUlGwfcr4gNkG9lTOeA8mhH5pnXr25Yr5vxqSWQ19zm2BRB27i8KhAcBLpbjK0cWhBngxCLTTxtXOosWKd9E15eEBw3OJmvayRqjwUrSUXEVE2DLtyzVYOWZUle+KkuiOJr1pMoBYwUmdUGRL1LT3bliMSAUe2X0KArRcjAWA2WcheIxT239zghXS8e1hDngSeZBWbvSw8nFnQRbpXUNHmZpD1vBtiRv7DfqmhQPoA+/9ml2Hs7XCbCioE8dIJ9WFnnrQ1LqWLEW3B2eMgCOLJhEgr5yrsGul9feGyCPHWCne5eXe/nTwdrZu/yAyj2TPFjeIAdIsGru8rJvXHSYZeTPFVe7C+LFO8OqHqWIw1+4Dl9HV7RQuFobDmuAs4jGQJau9LR+p6IDBre6J+Esl2aFRR3M/P2wpSQ+w51OgN+iTnLvnc58ljzTWmcwYyfRYKfE3lgcsFlmsDHxBjiNrmKH67/SdllPGf17YnR04m/6hA/Rxt+vRyeYjJpkpHt7Ax4g4RNkZd94CPWKT+YDwMISnEc3cZCsI+7ghEuIhcPvIPcxdmhq8NA1uK+LKel+jSvdxRxoMOBdyAA4EXaWBDyEr+rr6Bp10cJ3uMSYhOsAfoY6cM0gE+skp59HK5lYJmonkWgmOEPfWA0F/BsG/D/uAO+hqdca1hELmRiZQrIEZ/k0Qro24v3iiajoAGq+AJhb3DJqv43fBRGGOBqLdSnswlYGeLryAL0brxpnHnTAi/oya7rGmgO9hKYXvQEmb4ok099Z/Wgj33qAGd8o8MVLVxbNZWzwwh9PLkEmSgnXB/y8KRq8h5ZHRbW1QgyEpQKSeFdOuxjAyChgBPwvFIJjSHsHQ7zVwU1tieU7jmFBPhg3Ot4C4Ow6d5R31gyuNMlAk9u7ssq0V8DYrGN/IKvsG2426LAz4LdoJRYj+tuHY3xFWQvaqy/LCWVeDBVcAI43CXBh47XZLNcC7k5LaXQzTvDeNWasSsiPGzc0wCoExaRrR0Ac5BqswtpL5F/gU59Dt7RsDdigqZYONDnGA2D2viBtOEnt4BoDXQcw4RsFvkFJTZHUfAcpvcTs8BKkmQV8xeoAjnsFPOEOcBq9Inwn7NjSm/wA+I84aarrT+vBXRkD9q3ilknOimY9OGOGeI0nNmR0RN1oyF4GoEerbANYX2sFV1rJSpoDnUQGwFBq/GfyH1uZnJwljwzjByo8oXJtcn9Sl/lJaR7Lpj3gNJqj+htco3cpClHgTMecBP+ZZAa+ibeZeYP9LA54xijSMxomeQP86taES8B75MfR0VdTy1PLBsG/Tk1N+akKSykATKiZUs7XkQ83bZzw1wKNpi2VIuIZHqJAxhJ37owfoAp+Z5yjkg1g0Vue5p1wxptEwPVlMkHfLtO4kkz5eo2Dk5hvFNbf2BxdzBW0Cb/i9dhWcB0wGtmFq+MYBz9tFmAVbRD9/dv+2baJDoMX3U/nBduFRdEfgJc4IV05B+zFqMk2IV7g3nAFvGd6dIUs3gd2GgzpA92VXme5Fi0+7kI1gJVsykGSSYSfjQBOUsB3utanrQ5V7ADn0VoQ2+cM5wtmCRdfopm5pGT5quW1/ALR2l14L3DAQ6k/tfvL5VShuYAVBviB3FuwlF753ggF3E7HBXUFTqGATwXDfEJacvhoSgmdk35ZA+InepKheqK9Hdq7V/2CChsBmxZcwYHmGS4vGqyidQL4kg443GWX7LYGnKJ8o5nYCvcZNcCGHIqBRC1gy1x00wHfs2uzuIJEwMCsXYteywgGjsocMLe2oMHwG0a8qjG+O6RdS3gQProKpwYB9Gq3UBs2AdZd5p7N7DDSHOuldeZYewOcdQ84ZQVYKe8y/dX4uge85g5wfihvFi1lnFdqAL9uOGDAFdLqQGVQYFiBOeBj9mIVdEB+NyBu186kRACfVMhT+1aLwkyaGbDBlU5yfe5ZVLPoqwHfZ4DvYBPtBTAknDsp3w6IhZsE2H1hqjmAMa02oUjow1pbIYDBMT4ktCHuQsfjGuJTQjikXwACGHzuMnPH/LpZqgEspq0WF0UH+ps12CtgFXqVeALrGfIM2JWJjgefCvLxI/3i8vSqjqhJgIk6akkOyGCd4JUUE2PpR5k9OS78aoiL4oPIEl0cp1GzDFWoXL9eGa4FrIW34DebfWrvgMMa4H0IgL0Bfqvz7VNRczQ47tjPEbmqq4JXwCPuAY8EhHCIhEaQX2Ytk4dsPS1DWXCMMSaExYwVAXzqp4DbCXzVHrCSTBKwifASd6AlZA14OJl3kHS+aycsmmgAvFkXcL6LPXxRSFAKayEHvGL3skP5Rx40uLZ/Q5RvBPww8NBSAg8FwCO5bq0rFyw00UMa2dIEM3Wz1Er19zEN8TjMfsuGxNcpri2WaRkKA5btAUMXWFeP0L1hKBF7i4ORSYPv1AcsjOswvsHdlJg51TXYVgwmOuoOsIBZJx3/asA4VzXxwP4UOeAAzAuKyliijjOObJkcsjsraIARxoh9VfE0SJjcHaBnASbaEHbVAtZcaepsKWK/tAhYwZksZwl7Bvxpnoo034ETWJiv8SEccIcxgzUzpyeqSCqLA47UAexgoW9FfjMBHvUCeNQ/NYXTVvjbLH4GWIWyfk5LORdQYJwGsSriTc/H1evckx4Y5Ledi4MoBRUDZpWJNG6VrwcYVr9ZRhjCJSWFrAGTny2KwOaMtLgG1wUsCNHf2JrJWDDAtmUGTdwBDj5n8h6+3sOXQXr108WAgZ8HwCO2dSQuEi/7ljRNHKe1gpLeETvI74XFuPphcHDw3Ycrpo0brmDA9IFpUnYK1QEMRJgrba4Oe68mGQDHXAHWS/d6AssOsP1UgivA3sIkj4DrChQbwLaKgM/HaU+GbqNxx3NVH2cw/QDXQw0EKvA+oRYaLg8AvlsXMIcHDvT/oYYBjt1xBVhozoAA2LxRiRFw5FsBv087idJkwCR1LAJ+N87aqq6zChFuef6gEVZLMEZaMpT0wQjAdko+iKWpaU+DAsf1GNkOMCy84EOTNPJ3ByxqcKZGgwsmE/3NGpz+gRpMOzc0wGV0NH6ZAz4c01qeP9jP/4LX3A3Vje6cTFzxPCzBAPiPuhoMrvTiTs/9GmfZO+A7GuCYK8AZzheacmANzqyZ4t1Co030jwSM9a+oVwUrAJgPc2MVfkn5joGVthk9gqZKeH9AtLVNzXYeheK377oBjF3pSyir1AWc2Nmv9Z7ZTfs7sPC6BTxH+HbMzxO3WJpfoYShDJyyArwyw/1nG2EtOz8OMPainQUD9gtVQew7H7EsVEU95HhxRmsAlSxeV8X130ABALcrBdr5gZs+Ih0uAFuPxFoAXnK4Kj2eAQvhLSfcVy7UAnaKgw2TDd8X8IgI+J6LyQa1dIKrggWuwWNjV7Tnuzz2UpsePD5EtYhLePH1wzREiC26ECThBuvIghvAaDjrDnB2MWspyWzWpMGx+oClFC8YS7w1x5jJ4hq8kJJSjvIjAEN2Y1sAXAgUHEWijrNWFSxjwDyzAbcNCoTH3oGnJQv+lQpT4Ae+XL8slwOhjQK+Qy2n/8ITEnqzhyNg1xqcdMhFewIMC69kzEUzwm/VGsC2uegfqcE64BGiwXL92SQ1cAKdkBW9xVnfUaVcEke8x8fOD6gjTQTrfFt3LjeF088s95zmzdO7mv39HoA/E8DzngHjyXeN8MUAPOodsAwqzNvVaXqjpPtcAwbCkKH06+04AYwXoiNZ22AlpQyR1Fz0jX6VmwwYr8HhrwZM68GYsFAPJoAjv44Go+uF43FWFaTzvvoodwWVjgS8dGM7nx+Lz0f6d+7RYxV2ik9pY/wj1PczAiaxkWTo6EhJlHBG7+j49QDjiJfuksPyV1cqqkaYb9OgbYxVPF3FAkWK01z/FHTEI2E+gAaIcG2yjQSsuAN8xztguBX37FDCfV8POHjDPpPlFfCGLWDV91WAsbusRb9VPCo4qOc1IOf8AXo5dL7jfKtKaOuA7ZVK4gk+iZha4hulwYspzXMW3dg/U9PfChj+eDbGoKW0KOBIdCbp7EUX6B9N3tTBveTDVGpvD76I0K7Kj2RLDLfjoxxwXn5o0yqJagDL9b1oapmPWG8OcZxfQqQkC1fgyuVavGRPf0NOOo0kxheGWvoaCTix6RQHk7GFrweM+6LJIFKGt3AoaA0PIGXO3KndAnErLffO/4gLgh6KDQ9wM/vEsu0RtAi8jfuiewngbZfbKKmV0vHxdRwBsdj3eEBIXAHEg/MTgS/pugthvGoNXzLxkUSN0eA+2p+X2LGrBu/vewacMQMmhIkK88KwogYzxJOYcZYU3auS9OW8eCLNSDduwNcN8g+ZbHiK6/vvJS7iVg69IELNoRfReTIM+PWDZSuBqm83Tk9iwHCsj6Qqt+tmsjRnirduVEnke1QpVAx7YqHAue8Ew12FBvju7bYNY0kJ1t+ZSJSMHUa3PgsK/E2A8ThKgo8gWU2W0fmjbwQMZ7vCCK8p4kBZvW3MSCyYKgRp55WxlC+hAtHg2jadiYnamd5bbGKQDJTVDvuyoi/9hwCGKuCEPoLklItGfFRlAOLfqj7se4TUgiEjiS9RAPaa9bcHNsgvsnG/gwXGF0aHF5XhxgCGtukvdtUGYb7MC+CoBWA8fUYJd+7lyXTh7ov6e9QxwElio2uEA4aunLhlM5YAGto4/o0By2jZgq15eJAAhunC7lFXxQYu/wsNOYPoOlhmNq9/NGCsIBVKYg9WqWBcPcCXjLKxYX0y/NsBwzMtJRz4aqODIuCyA2Cy0lrOBzPCZD4Y7K5jIVgEDOv284gN4KeG/itb/eUaDEP72M1yxMsBw/z3iCfAoMPVQRjRH5D5vP5xtSb3rJZxN37ZdCskZXffaOobDmaTasMAK6np+zUG2jweGsaTyq4AR20A493QKeEzYgDwzjSZqDvAoHhntc1WTIPtFXd0tMZE46d6ZWGgTZP72+zNMNU94Uz39PRU9P1gzb2Ma0bXqzwz6epjkVLgeS5o6hvDs5xZ43XdJ31UHgD3CJuRwiWcXcKrcMKhHvyZAP7EqknletUkmz06sHpHY2cFSnj37EWkTkF4iPmSMEX/hvXWmUx0RNyQ0loIbWqiqaP136Oj1mo+KqzBhDDs2+1Bg7EvDYQ/wA+XeWrDd4Asi4TCJ5TC1Zh5Qy8EXLwt3KKxbjpo0/VmwpQo3lkHthNmr4tHWow75+Bnu3bt07WOT0xgCx0FD33in+d37Z96cwW2zenYtcwjqAqaW1lZgK8k37d6TZpZcJKZtLB/2GNJ3B746tXHOA1zA/+E5TdRHuBvo/y2zE9KxlvpPDDLPbaRTveoDhhvohOYmrrnJH7JnAu7cvkyeFpHWuYKlxdkmw8aVfL4hWbeRDjfrS0XO8p6l2Tjd393sV254mVvQblx+5jvOeWmeKKD73SFvH4wFpjpww+H8sEYT10VT85xL52pDYvAxUmBoYU3unXewkvntMVGdmTvN/dbfZVhdzvjlv7DdTbEH+YDEyCObxXHE8mbdrpTU3lnMVyQlMV9KdupQrOIPqtiu32dbASMV4eH/K6HD/G3WWrzL7CAVWV0qGeuVos+PxtP0sJy+n7dXTh7EWWxL1Ff6HHuUodRS5okMqoB/BUfTolTWHQaWBsXXS2G/DT41RwWSep4SncU0tWXbDWabXH4yQEL895a5pl+nCz/+KRQ6I+/+DwGi422aPfqdIvvBQFMCBeFuhHfuOG2NvfI8XL1Bb5Si29zASu+0UYBxoSLqwJejTDZKCteq74QHympFoRGSCGdNA9AXAGR06iBgIFwwIcJjxjw6huhmdS3ZxIllRab5sqUmOj4VsA45G5bzY24U99rUuPj3/9QUdCUkAcxpC1oduqehw/llhwtBXSxh5zVd4s4z4lLk6i1/KKGfUjA37eEZKWQsGSp57SHjwKV6rltqC3E6ZrVl6U2AO8/UNdrmecGAp5wmPud8HtQ4HqA4SPRMGKOt3b1haoA1t5ky7tqOGA7vtte+NYFjF1zmCxrC901BUe4bJQI71y6tvndcsX/SYBHbDaRnRjZRgXUUMC41gD/G7r5PBincDN46Y1t7Sx9wZ+YgNZbeBsN+JVdnbd7e8rjh5xKyF1cRkqsuzMLjx51gsBHV0j0oyvettbeJshGr3UH3UYAIY+fxP3/ojdro3CamVcAAAAASUVORK5CYII=) left center/contain no-repeat;aspect-ratio:2987/484}
+.mark.hdr{width:clamp(180px,30vw,240px)}
+.logo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-bottom:22px}
+.logo span{font:600 14px "Exo 2",sans-serif;color:var(--mut);padding-left:18px;border-left:1px solid var(--bd)}
+@media(max-width:480px){.logo{flex-direction:column;align-items:flex-start;gap:8px}.logo span{border-left:0;padding-left:0}}
+footer .flogo{width:180px;margin-bottom:14px}
+.bonus{background:linear-gradient(180deg,rgba(37,99,235,.10),transparent 60%)}
+.bonus .tag{background:rgba(37,99,235,.22);color:#93C5FD}
+.rule{background:var(--sf);border:1px solid var(--cy);border-radius:12px;padding:18px 22px;margin:22px 0;font:600 18px/1.45 "Exo 2",sans-serif;color:#F8FAFC}
+.rule span{display:block;font:700 12px "Exo 2",sans-serif;color:var(--cy);margin-bottom:6px}
+.sub{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.sub>li{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:0;font-size:16px}
+.sub ul{margin:8px 0 0}.sub ul li{margin-bottom:4px}
+.sub b{color:var(--cy)}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><i class="mark hdr" role="img" aria-label="MarketEye"></i><span>Saturday Q&amp;A recap</span></div>
+    <h1>The 2StDv Playbook: Direction, Targets, Entries</h1>
+    <p class="lead" style="font-weight:600;color:#F8FAFC;margin-bottom:8px">Direction from VWAP. Targets from the trade. Entries as easy as 1-2-3.</p>
+    <div class="meta">From the weekly Q&amp;A, Saturday, December 12, 2026 · about a 12-minute read</div>
+    <p class="lead">Friday's open was sideways and messy. This recap pulls Saturday's Q&amp;A into three habits that cut through days like that: let the VWAP 2 StDv band tell you which side to trade, size your profit target to the trade you're actually in, and build every entry the same three steps. There's a bonus at the end: Three White Soldiers, from HTF pattern to LTF entry.</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Price tags the plus two standard deviation band, so the lean is long. Longs are taken wherever a 1-2-3 setup forms, whether or not price comes back to VWAP.">
+<rect x="0" y="0" width="860" height="400" rx="10" fill="#0D1117" stroke="#1E293B"/>
+<path d="M40.0 184.9 L60.0 182.2 L80.0 179.5 L100.0 176.8 L120.0 174.0 L140.0 171.3 L160.0 168.6 L180.0 165.9 L200.0 163.2 L220.0 160.5 L240.0 157.7 L260.0 155.0 L280.0 152.3 L300.0 149.6 L320.0 146.9 L340.0 145.5 L360.0 144.2 L380.0 142.8 L400.0 141.4 L420.0 140.1 L440.0 138.7 L460.0 137.4 L480.0 136.0 L500.0 134.6 L520.0 133.3 L540.0 131.9 L560.0 130.6 L580.0 129.2 L600.0 127.8 L620.0 126.5 L640.0 125.1 L660.0 123.8 L680.0 122.4 L700.0 121.1 L700.0 231.5 L680.0 232.9 L660.0 234.3 L640.0 235.6 L620.0 237.0 L600.0 238.3 L580.0 239.7 L560.0 241.1 L540.0 242.4 L520.0 243.8 L500.0 245.1 L480.0 246.5 L460.0 247.8 L440.0 249.2 L420.0 250.6 L400.0 251.9 L380.0 253.3 L360.0 254.6 L340.0 256.0 L320.0 257.4 L300.0 257.4 L280.0 257.4 L260.0 257.4 L240.0 257.4 L220.0 257.4 L200.0 257.4 L180.0 257.4 L160.0 257.4 L140.0 257.4 L120.0 257.4 L100.0 257.4 L80.0 257.4 L60.0 257.4 L40.0 257.4Z" fill="#2563EB" fill-opacity=".10"/>
+<polyline points="40.0,148.7 60.0,144.6 80.0,140.5 100.0,136.5 120.0,132.4 140.0,128.3 160.0,124.2 180.0,120.2 200.0,116.1 220.0,112.0 240.0,107.9 260.0,103.8 280.0,99.8 300.0,95.7 320.0,91.6 340.0,90.3 360.0,88.9 380.0,87.5 400.0,86.2 420.0,84.8 440.0,83.5 460.0,82.1 480.0,80.8 500.0,79.4 520.0,78.0 540.0,76.7 560.0,75.3 580.0,74.0 600.0,72.6 620.0,71.2 640.0,69.9 660.0,68.5 680.0,67.2 700.0,65.8" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5" stroke-opacity="0.8"/>
+<polyline points="40.0,184.9 60.0,182.2 80.0,179.5 100.0,176.8 120.0,174.0 140.0,171.3 160.0,168.6 180.0,165.9 200.0,163.2 220.0,160.5 240.0,157.7 260.0,155.0 280.0,152.3 300.0,149.6 320.0,146.9 340.0,145.5 360.0,144.2 380.0,142.8 400.0,141.4 420.0,140.1 440.0,138.7 460.0,137.4 480.0,136.0 500.0,134.6 520.0,133.3 540.0,131.9 560.0,130.6 580.0,129.2 600.0,127.8 620.0,126.5 640.0,125.1 660.0,123.8 680.0,122.4 700.0,121.1" fill="none" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity="0.8"/>
+<polyline points="40.0,221.1 60.0,219.8 80.0,218.4 100.0,217.1 120.0,215.7 140.0,214.3 160.0,213.0 180.0,211.6 200.0,210.3 220.0,208.9 240.0,207.5 260.0,206.2 280.0,204.8 300.0,203.5 320.0,202.1 340.0,200.8 360.0,199.4 380.0,198.0 400.0,196.7 420.0,195.3 440.0,194.0 460.0,192.6 480.0,191.2 500.0,189.9 520.0,188.5 540.0,187.2 560.0,185.8 580.0,184.5 600.0,183.1 620.0,181.7 640.0,180.4 660.0,179.0 680.0,177.7 700.0,176.3" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="0" stroke-opacity="0.9"/>
+<polyline points="40.0,257.4 60.0,257.4 80.0,257.4 100.0,257.4 120.0,257.4 140.0,257.4 160.0,257.4 180.0,257.4 200.0,257.4 220.0,257.4 240.0,257.4 260.0,257.4 280.0,257.4 300.0,257.4 320.0,257.4 340.0,256.0 360.0,254.6 380.0,253.3 400.0,251.9 420.0,250.6 440.0,249.2 460.0,247.8 480.0,246.5 500.0,245.1 520.0,243.8 540.0,242.4 560.0,241.1 580.0,239.7 600.0,238.3 620.0,237.0 640.0,235.6 660.0,234.3 680.0,232.9 700.0,231.5" fill="none" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 5" stroke-opacity="0.8"/>
+<polyline points="40.0,293.6 60.0,294.9 80.0,296.3 100.0,297.7 120.0,299.0 140.0,300.4 160.0,301.7 180.0,303.1 200.0,304.5 220.0,305.8 240.0,307.2 260.0,308.5 280.0,309.9 300.0,311.2 320.0,312.6 340.0,311.2 360.0,309.9 380.0,308.5 400.0,307.2 420.0,305.8 440.0,304.5 460.0,303.1 480.0,301.7 500.0,300.4 520.0,299.0 540.0,297.7 560.0,296.3 580.0,294.9 600.0,293.6 620.0,292.2 640.0,290.9 660.0,289.5 680.0,288.2 700.0,286.8" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5" stroke-opacity="0.8"/>
+<text x="710.0" y="69.8" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start">+2 StDv</text>
+<text x="710.0" y="125.1" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#60A5FA" text-anchor="start">+1 StDv</text>
+<text x="710.0" y="180.3" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#E2E8F0" text-anchor="start">VWAP</text>
+<text x="710.0" y="235.5" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#60A5FA" text-anchor="start">−1 StDv</text>
+<text x="710.0" y="290.8" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start">−2 StDv</text>
+<line x1="40.0" y1="210.9" x2="40.0" y2="226.8" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="35.0" y="216.6" width="10.0" height="4.5" fill="#22C55E" rx="1"/>
+<line x1="60.0" y1="201.9" x2="60.0" y2="222.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="55.0" y="207.5" width="10.0" height="9.1" fill="#22C55E" rx="1"/>
+<line x1="80.0" y1="187.2" x2="80.0" y2="213.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="75.0" y="192.8" width="10.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="100.0" y1="177.0" x2="100.0" y2="198.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="95.0" y="182.6" width="10.0" height="10.2" fill="#22C55E" rx="1"/>
+<line x1="120.0" y1="161.1" x2="120.0" y2="188.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="115.0" y="166.8" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="140.0" y1="145.3" x2="140.0" y2="172.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="135.0" y="150.9" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="160.0" y1="136.2" x2="160.0" y2="156.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="155.0" y="141.9" width="10.0" height="9.1" fill="#22C55E" rx="1"/>
+<line x1="180.0" y1="120.4" x2="180.0" y2="147.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="175.0" y="126.0" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="200.0" y1="95.5" x2="200.0" y2="130.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="195.0" y="112.5" width="10.0" height="13.6" fill="#22C55E" rx="1"/>
+<line x1="220.0" y1="106.8" x2="220.0" y2="127.2" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="215.0" y="112.5" width="10.0" height="9.1" fill="#EF4444" rx="1"/>
+<line x1="240.0" y1="115.8" x2="240.0" y2="147.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="235.0" y="121.5" width="10.0" height="20.4" fill="#EF4444" rx="1"/>
+<line x1="260.0" y1="136.2" x2="260.0" y2="163.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="255.0" y="141.9" width="10.0" height="15.8" fill="#EF4444" rx="1"/>
+<line x1="280.0" y1="152.1" x2="280.0" y2="174.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="275.0" y="157.7" width="10.0" height="11.3" fill="#EF4444" rx="1"/>
+<line x1="300.0" y1="163.4" x2="300.0" y2="186.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="295.0" y="169.1" width="10.0" height="11.3" fill="#EF4444" rx="1"/>
+<line x1="320.0" y1="174.7" x2="320.0" y2="197.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="315.0" y="180.4" width="10.0" height="11.3" fill="#EF4444" rx="1"/>
+<line x1="340.0" y1="186.0" x2="340.0" y2="204.2" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="335.0" y="191.7" width="10.0" height="6.8" fill="#EF4444" rx="1"/>
+<line x1="360.0" y1="195.1" x2="360.0" y2="210.9" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="355.0" y="198.5" width="10.0" height="4.5" fill="#EF4444" rx="1"/>
+<line x1="380.0" y1="188.3" x2="380.0" y2="208.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="375.0" y="194.0" width="10.0" height="9.1" fill="#22C55E" rx="1"/>
+<line x1="400.0" y1="174.7" x2="400.0" y2="199.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="395.0" y="180.4" width="10.0" height="13.6" fill="#22C55E" rx="1"/>
+<line x1="420.0" y1="167.9" x2="420.0" y2="186.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="415.0" y="173.6" width="10.0" height="6.8" fill="#22C55E" rx="1"/>
+<line x1="440.0" y1="167.9" x2="440.0" y2="188.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="435.0" y="173.6" width="10.0" height="9.1" fill="#EF4444" rx="1"/>
+<line x1="460.0" y1="163.4" x2="460.0" y2="188.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="455.0" y="169.1" width="10.0" height="13.6" fill="#22C55E" rx="1"/>
+<line x1="480.0" y1="147.5" x2="480.0" y2="174.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="475.0" y="153.2" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="500.0" y1="131.7" x2="500.0" y2="158.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="495.0" y="137.4" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="520.0" y1="124.9" x2="520.0" y2="143.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="515.0" y="130.6" width="10.0" height="6.8" fill="#22C55E" rx="1"/>
+<line x1="540.0" y1="124.9" x2="540.0" y2="145.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="535.0" y="130.6" width="10.0" height="9.1" fill="#EF4444" rx="1"/>
+<line x1="560.0" y1="118.1" x2="560.0" y2="145.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="555.0" y="123.8" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="580.0" y1="102.3" x2="580.0" y2="129.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="575.0" y="107.9" width="10.0" height="15.8" fill="#22C55E" rx="1"/>
+<line x1="600.0" y1="88.7" x2="600.0" y2="113.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="595.0" y="94.3" width="10.0" height="13.6" fill="#22C55E" rx="1"/>
+<line x1="620.0" y1="88.7" x2="620.0" y2="106.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="615.0" y="94.3" width="10.0" height="6.8" fill="#EF4444" rx="1"/>
+<line x1="640.0" y1="81.9" x2="640.0" y2="106.8" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="635.0" y="87.5" width="10.0" height="13.6" fill="#22C55E" rx="1"/>
+<line x1="660.0" y1="72.8" x2="660.0" y2="93.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="655.0" y="78.5" width="10.0" height="9.1" fill="#22C55E" rx="1"/>
+<line x1="680.0" y1="66.0" x2="680.0" y2="84.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="675.0" y="71.7" width="10.0" height="6.8" fill="#22C55E" rx="1"/>
+<line x1="700.0" y1="57.0" x2="700.0" y2="77.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="695.0" y="62.6" width="10.0" height="9.1" fill="#22C55E" rx="1"/>
+<circle cx="200" cy="95.5" r="9" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<text x="200.0" y="77.5" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="middle">Tags +2 StDv → lean long</text>
+<path d="M360 217.9 L366 227.9 L354 227.9Z" fill="#22C55E"/>
+<path d="M440 201.0 L446 211.0 L434 211.0Z" fill="#22C55E"/>
+<path d="M540 157.9 L546 167.9 L534 167.9Z" fill="#22C55E"/>
+<text x="440.0" y="260.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#22C55E" text-anchor="middle">Longs wherever a 1-2-3 sets up</text>
+<text x="440.0" y="277.0" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#22C55E" text-anchor="middle">(VWAP is one option, not a requirement)</text>
+<text x="270.0" y="330.9" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="middle">Direction comes from the tag. The entry comes from your setup.</text>
+</svg></div><figcaption>The direction read. Price tags +2 StDv, so the lean is long. From there, any valid 1-2-3 long is fair game. Price doesn't have to come back to value or VWAP first.</figcaption></figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#direction">VWAP 2 StDv direction</a><a href="#size">Larger vs smaller trades</a><a href="#easy">Easy as 1-2-3</a><a href="#example">Worked example</a><a href="#bonus">Bonus: Three White Soldiers</a><a href="#mistakes">Mistakes</a><a href="#practice">Practice</a><a href="#replay">Replay times</a>
+</div></nav>
+
+<main>
+<section class="band" style="border-top:0">
+  <div class="wrap">
+    <div class="take">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li><strong>Direction:</strong> once VWAP has matured, check which <strong>2 StDv band</strong> price has tagged. +2 StDv means lean long. −2 StDv means lean short.</li>
+        <li>The tag sets the <strong>direction</strong>, not the entry. With +2 StDv tagged, take longs <strong>wherever a 1-2-3 sets up</strong>. Price doesn't need to come back to value first. Mirror it for −2 StDv.</li>
+        <li><strong>Smaller trend trades</strong> (internal SwPts) take profit <strong>closer</strong>. <strong>Larger trend trades</strong> (external SwPts) can take profit <strong>further away</strong>.</li>
+        <li>The easiest rule: <strong>take profit at the SwPt that pushed the market back to your entry.</strong></li>
+        <li><strong>Easy as 1-2-3:</strong> ① break of an external SwPt, ② p/b to the broken SwPt, ③ enter where the market previously consolidated.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="direction">
+  <div class="wrap">
+    <h2>1. Use the VWAP 2 StDv band for direction</h2>
+    <p>The biggest clue on Friday wasn't any single candle. It was the bigger direction: overnight, the market went from −2 StDv all the way up to <strong>+2 StDv on Globex VWAP</strong>, and it was still hugging +2 StDv at the start of the day. That put the bigger picture on the long side, and it never changed. Even after the messy open, price came back to VWAP and turned back up.</p>
+    <div class="rule"><span>THE RULE</span>Which 2 StDv band has the market tagged? That's the side you trade. Your setup, not VWAP, decides where you get in.</div>
+    <h3>How to read it</h3>
+    <ol class="steps">
+      <li><strong>Let VWAP mature first.</strong> The bands mean little in the first minutes of a session. For Globex, watch the first 30 minutes. For New York, by about 10 a.m. ET the New York VWAP has matured.</li>
+      <li><strong>Find the 2 StDv band price has tagged.</strong> Tagged +2 StDv: lean long. Tagged −2 StDv: lean short.</li>
+      <li><strong>Trade in that direction.</strong> With +2 StDv tagged, look for longs. Price doesn't have to pull all the way back to value before you take one. Any valid 1-2-3 in that direction works, whether the p/b is shallow or reaches VWAP. Shorts against the tag are against the bigger direction, so they're lower odds.</li>
+      <li><strong>Use VWAP as a level when price gets there.</strong> VWAP is a dynamic level. It moves. If a p/b does reach it, pair it with a static KL for a fixed price to work with. On Friday the overnight POC sat close to VWAP, so long orders went there. That was one choice on a messy open, not a requirement.</li>
+    </ol>
+    <h3>When the sessions disagree</h3>
+    <p>At 10 a.m. on Friday, New York had tagged its own −2 StDv, which says New York wants to go short. Because price was clustered and the move wasn't clean, the plan was to wait for price to break the low before shorting. Instead, New York went on to tag its +2 StDv. When a session tags both bands, you're likely in a range. And because Globex had tagged +2 StDv and never came back to −2 StDv, the larger timeframe trend was still up, so the long side won.</p>
+    <p>For Sunday's open: watch the first 30 minutes, let VWAP mature, then check whether price is at Globex +2 StDv or −2 StDv. Whichever it is sets your direction.</p>
+  </div>
+</section>
+
+<section class="band" id="size">
+  <div class="wrap">
+    <h2>2. Larger trend trades vs smaller trend trades</h2>
+    <p>Most of Saturday's trade reviews came down to the same thing. The entry was fine. The target didn't match the trade.</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a smaller trend trade off an internal swing point takes profit close, at the swing point that pushed price back to the entry. Right: a larger trend trade off an external swing point can aim further, at a key level.">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38BDF8"/></marker></defs>
+<rect x="10" y="10" width="410" height="360" rx="10" fill="#0D1117" stroke="#1E293B"/><rect x="22" y="22" width="333" height="24" rx="12" fill="#38BDF8" fill-opacity=".14"/><text x="31.0" y="39.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">SMALLER TREND TRADE · internal SwPt</text>
+<rect x="440" y="10" width="410" height="360" rx="10" fill="#0D1117" stroke="#1E293B"/><rect x="452" y="22" width="324" height="24" rx="12" fill="#38BDF8" fill-opacity=".14"/><text x="461.0" y="39.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">LARGER TREND TRADE · external SwPt</text>
+<line x1="144.0" y1="207.5" x2="264.0" y2="207.5" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="142.0" y="201.5" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="start">small SwPt</text>
+<line x1="258.0" y1="174.9" x2="395.0" y2="174.9" stroke="#22C55E" stroke-width="2" stroke-dasharray="0"/>
+<text x="395.0" y="104.4" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="700" fill="#22C55E" text-anchor="end">TP: the SwPt that pushed price back</text>
+<line x1="380" y1="111.7" x2="380" y2="170.6" stroke="#22C55E" stroke-width="1.2"/>
+<line x1="302.0" y1="214.8" x2="395.0" y2="214.8" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="0"/>
+<text x="395.0" y="229.8" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">entry</text>
+<line x1="55.0" y1="216.7" x2="55.0" y2="235.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="50.5" y="222.2" width="9.0" height="7.4" fill="#EF4444" rx="1"/>
+<line x1="74.0" y1="224.0" x2="74.0" y2="247.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="69.5" y="229.5" width="9.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="93.0" y1="236.3" x2="93.0" y2="264.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="88.5" y="241.8" width="9.0" height="17.2" fill="#EF4444" rx="1"/>
+<line x1="112.0" y1="238.8" x2="112.0" y2="264.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="107.5" y="244.3" width="9.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="131.0" y1="221.6" x2="131.0" y2="249.8" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="126.5" y="227.1" width="9.0" height="17.2" fill="#22C55E" rx="1"/>
+<line x1="150.0" y1="206.8" x2="150.0" y2="232.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="145.5" y="212.4" width="9.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="169.0" y1="206.8" x2="169.0" y2="232.6" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="164.5" y="212.4" width="9.0" height="14.7" fill="#EF4444" rx="1"/>
+<line x1="188.0" y1="221.6" x2="188.0" y2="242.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="183.5" y="227.1" width="9.0" height="9.8" fill="#EF4444" rx="1"/>
+<line x1="207.0" y1="216.7" x2="207.0" y2="242.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="202.5" y="222.2" width="9.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="226.0" y1="197.0" x2="226.0" y2="227.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="221.5" y="202.5" width="9.0" height="19.6" fill="#22C55E" rx="1"/>
+<line x1="245.0" y1="182.3" x2="245.0" y2="208.1" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="240.5" y="187.8" width="9.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="264.0" y1="174.9" x2="264.0" y2="193.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="259.5" y="180.5" width="9.0" height="7.4" fill="#22C55E" rx="1"/>
+<line x1="283.0" y1="174.9" x2="283.0" y2="198.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="278.5" y="180.5" width="9.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="302.0" y1="187.2" x2="302.0" y2="210.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="297.5" y="192.7" width="9.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="321.0" y1="199.5" x2="321.0" y2="220.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="316.5" y="205.0" width="9.0" height="9.8" fill="#EF4444" rx="1"/>
+<line x1="340.0" y1="194.6" x2="340.0" y2="220.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="335.5" y="200.1" width="9.0" height="14.7" fill="#22C55E" rx="1"/>
+<line x1="359.0" y1="184.7" x2="359.0" y2="205.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="354.5" y="190.3" width="9.0" height="9.8" fill="#22C55E" rx="1"/>
+<line x1="378.0" y1="174.9" x2="378.0" y2="195.8" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="373.5" y="180.5" width="9.0" height="9.8" fill="#22C55E" rx="1"/>
+<path d="M264 160.8 C 264 137.5, 321 137.5, 321 197.6" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ah2)"/>
+<text x="292.5" y="128.9" font-family="'Exo 2',sans-serif" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="middle">pushed back to entry</text>
+<text x="205.0" y="352.0" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="middle">Take profit fast and close. Think 3:1, not 10:1.</text>
+<line x1="584.6" y1="206.8" x2="750.8" y2="206.8" stroke="#60A5FA" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="608.2" y="200.7" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#60A5FA" text-anchor="start">external SwPt</text>
+<line x1="478.0" y1="179.2" x2="825.0" y2="179.2" stroke="#22C55E" stroke-width="2" stroke-dasharray="0"/>
+<text x="478.0" y="172.2" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="700" fill="#22C55E" text-anchor="start">TP1: the SwPt that pushed price back</text>
+<line x1="577.2" y1="100.7" x2="825.0" y2="100.7" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="825.0" y="93.7" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="700" fill="#38BDF8" text-anchor="end">Further: key level (e.g. PDH, POC)</text>
+<line x1="738.4" y1="214.2" x2="825.0" y2="214.2" stroke="#E2E8F0" stroke-width="1.6" stroke-dasharray="0"/>
+<text x="825.0" y="229.2" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="end">entry</text>
+<line x1="478.0" y1="188.4" x2="478.0" y2="209.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="474.5" y="192.7" width="7.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="490.4" y1="200.7" x2="490.4" y2="227.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="486.9" y="205.0" width="7.0" height="18.4" fill="#EF4444" rx="1"/>
+<line x1="502.8" y1="219.1" x2="502.8" y2="246.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="499.3" y="223.4" width="7.0" height="18.4" fill="#EF4444" rx="1"/>
+<line x1="515.2" y1="237.5" x2="515.2" y2="264.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="511.7" y="241.8" width="7.0" height="18.4" fill="#EF4444" rx="1"/>
+<line x1="527.6" y1="255.9" x2="527.6" y2="276.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="524.1" y="260.2" width="7.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="540.0" y1="268.2" x2="540.0" y2="282.9" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="536.5" y="272.5" width="7.0" height="6.1" fill="#EF4444" rx="1"/>
+<line x1="552.4" y1="255.9" x2="552.4" y2="282.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="548.9" y="260.2" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="564.8" y1="237.5" x2="564.8" y2="264.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="561.3" y="241.8" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="577.2" y1="219.1" x2="577.2" y2="246.1" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="573.7" y="223.4" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="589.6" y1="206.8" x2="589.6" y2="227.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="586.1" y="211.1" width="7.0" height="12.3" fill="#22C55E" rx="1"/>
+<line x1="602.0" y1="206.8" x2="602.0" y2="221.6" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="598.5" y="211.1" width="7.0" height="6.1" fill="#EF4444" rx="1"/>
+<line x1="614.4" y1="213.0" x2="614.4" y2="240.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="610.9" y="217.3" width="7.0" height="18.4" fill="#EF4444" rx="1"/>
+<line x1="626.8" y1="231.4" x2="626.8" y2="258.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="623.3" y="235.7" width="7.0" height="18.4" fill="#EF4444" rx="1"/>
+<line x1="639.2" y1="249.8" x2="639.2" y2="270.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="635.7" y="254.1" width="7.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="651.6" y1="249.8" x2="651.6" y2="270.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="648.1" y="254.1" width="7.0" height="12.3" fill="#22C55E" rx="1"/>
+<line x1="664.0" y1="231.4" x2="664.0" y2="258.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="660.5" y="235.7" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="676.4" y1="213.0" x2="676.4" y2="240.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="672.9" y="217.3" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="688.8" y1="197.6" x2="688.8" y2="221.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="685.3" y="201.9" width="7.0" height="15.3" fill="#22C55E" rx="1"/>
+<line x1="701.2" y1="188.4" x2="701.2" y2="206.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="697.7" y="192.7" width="7.0" height="9.2" fill="#22C55E" rx="1"/>
+<line x1="713.6" y1="179.2" x2="713.6" y2="197.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="710.1" y="183.5" width="7.0" height="9.2" fill="#22C55E" rx="1"/>
+<line x1="726.0" y1="179.2" x2="726.0" y2="197.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="722.5" y="183.5" width="7.0" height="9.2" fill="#EF4444" rx="1"/>
+<line x1="738.4" y1="188.4" x2="738.4" y2="209.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="734.9" y="192.7" width="7.0" height="12.3" fill="#EF4444" rx="1"/>
+<line x1="750.8" y1="200.7" x2="750.8" y2="218.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="747.3" y="205.0" width="7.0" height="9.2" fill="#EF4444" rx="1"/>
+<line x1="763.2" y1="197.6" x2="763.2" y2="218.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="759.7" y="201.9" width="7.0" height="12.3" fill="#22C55E" rx="1"/>
+<line x1="775.6" y1="182.3" x2="775.6" y2="206.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="772.1" y="186.6" width="7.0" height="15.3" fill="#22C55E" rx="1"/>
+<line x1="788.0" y1="163.9" x2="788.0" y2="190.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="784.5" y="168.2" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="800.4" y1="145.5" x2="800.4" y2="172.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="796.9" y="149.8" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<line x1="812.8" y1="127.1" x2="812.8" y2="154.1" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="809.3" y="131.4" width="7.0" height="18.4" fill="#22C55E" rx="1"/>
+<path d="M820.8 143.6 L820.8 108.0" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah2)"/>
+<text x="645.0" y="352.0" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="middle">Bigger pattern, more room. TP1 first, runners to the KL.</text>
+</svg></div><figcaption>Same rule on both sides: TP1 is the SwPt that pushed price back to your entry. The larger trade simply has more room for runners.</figcaption></figure>
+    <div class="cards">
+      <div class="card"><span class="tag">Smaller trend trade</span><h4>Internal SwPts → take profit closer</h4><p>You're trading the small swings inside a bigger move. They happen fast and pay small. Take profits fast and early. A typical scalp on these swings averages about 6 points, which fits them exactly.</p></div>
+      <div class="card"><span class="tag">Larger trend trade</span><h4>External SwPts → take profit further away</h4><p>The break of a bigger SwPt, one that took more time to build. These have room to reach key levels like the previous day's low or close, or a POC.</p></div>
+    </div>
+    <div class="rule"><span>THE EASIEST RULE</span>Take profit at the SwPt that pushed the market back to your entry.</div>
+    <p>A short from Friday morning shows it. The entry was valid: a pullback behind a SwPt that had just broken. But it was an <em>internal</em> SwPt, and the target was the overnight POC, which is a target for a much larger move. The SwPt that pushed price back up to the entry was right there, at about 3:1. The previous day's low was a slightly harder target at about 5:1. Either would have paid. The overnight POC didn't.</p>
+    <p>A common question: how do you choose between several SwPts? Match the SwPt to the trade. If you entered off a minor internal SwPt, your target has to be tight. Don't try to make a small swing pay like a big one, and don't drive yourself crazy measuring every tiny swing inside a move.</p>
+    <p>Whatever the size, take TP1 if it's at least 2:1. At 2:1 your account builds steadily. At 3:1 it builds at a comfortable rate. Key levels are where the 4:1 and 5:1 runners come from.</p>
+  </div>
+</section>
+
+<section class="band" id="easy">
+  <div class="wrap">
+    <h2>3. Easy as 1-2-3</h2>
+    <p>Every swing point pullback entry follows the same three steps. As the session put it: one, two, pullback, three, area of congestion.</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Easy as 1-2-3. One: price breaks an external swing point with space. Two: price pulls back to the broken swing point. Three: enter where price consolidated before, lined up with an earlier imbalance and a static key level. Take profit at the swing point that pushed price back.">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38BDF8"/></marker></defs>
+<rect x="0" y="0" width="860" height="460" rx="10" fill="#0D1117" stroke="#1E293B"/>
+<line x1="25.0" y1="263.6" x2="835.0" y2="263.6" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="292.0" y="292.4" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">↑ static KL (e.g. NY POC, session level, 1H gap)</text>
+<rect x="281.5" y="254.5" width="126.0" height="20.9" fill="#E2E8F0" fill-opacity="0.07" stroke="#E2E8F0" stroke-opacity=".5"/>
+<text x="344.5" y="232.5" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="600" fill="#94A3B8" text-anchor="middle">recent consolidation</text>
+<ellipse cx="113.5" cy="272.8" rx="30" ry="40" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="113.5" y="351.2" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="600" fill="#60A5FA" text-anchor="middle">earlier reversal / imbalance</text>
+<line x1="160.0" y1="205.4" x2="670.0" y2="205.4" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="162.0" y="197.4" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="start">external SwPt</text>
+<rect x="454.0" y="178.6" width="138.0" height="26.8" fill="#38BDF8" fill-opacity="0.08" stroke="#38BDF8" stroke-opacity=".5"/>
+<line x1="517.0" y1="94.3" x2="835.0" y2="94.3" stroke="#22C55E" stroke-width="2" stroke-dasharray="0"/>
+<text x="835.0" y="86.3" font-family="'Exo 2',sans-serif" font-size="12" font-weight="700" fill="#22C55E" text-anchor="end">TP: the SwPt that pushed price back to your entry</text>
+<line x1="628.0" y1="258.4" x2="835.0" y2="258.4" stroke="#22C55E" stroke-width="2" stroke-dasharray="0"/>
+<text x="835.0" y="251.4" font-family="'Exo 2',sans-serif" font-size="12" font-weight="800" fill="#22C55E" text-anchor="end">ENTRY</text>
+<line x1="628.0" y1="283.2" x2="835.0" y2="283.2" stroke="#EF4444" stroke-width="2" stroke-dasharray="0"/>
+<text x="835.0" y="299.2" font-family="'Exo 2',sans-serif" font-size="12" font-weight="800" fill="#EF4444" text-anchor="end">STOP</text>
+<line x1="40.0" y1="204.1" x2="40.0" y2="229.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="34.5" y="210.0" width="11.0" height="13.1" fill="#EF4444" rx="1"/>
+<line x1="61.0" y1="217.2" x2="61.0" y2="248.6" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="55.5" y="223.1" width="11.0" height="19.6" fill="#EF4444" rx="1"/>
+<line x1="82.0" y1="236.8" x2="82.0" y2="273.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="76.5" y="242.7" width="11.0" height="24.8" fill="#EF4444" rx="1"/>
+<line x1="103.0" y1="262.3" x2="103.0" y2="309.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="97.5" y="267.5" width="11.0" height="18.3" fill="#EF4444" rx="1"/>
+<line x1="124.0" y1="238.8" x2="124.0" y2="288.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="118.5" y="244.0" width="11.0" height="41.8" fill="#22C55E" rx="1"/>
+<line x1="145.0" y1="222.4" x2="145.0" y2="249.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="139.5" y="228.3" width="11.0" height="15.7" fill="#22C55E" rx="1"/>
+<line x1="166.0" y1="205.4" x2="166.0" y2="234.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="160.5" y="211.3" width="11.0" height="17.0" fill="#22C55E" rx="1"/>
+<line x1="187.0" y1="205.4" x2="187.0" y2="236.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="181.5" y="211.3" width="11.0" height="19.6" fill="#EF4444" rx="1"/>
+<line x1="208.0" y1="225.0" x2="208.0" y2="260.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="202.5" y="230.9" width="11.0" height="23.5" fill="#EF4444" rx="1"/>
+<line x1="229.0" y1="248.6" x2="229.0" y2="281.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="223.5" y="254.5" width="11.0" height="20.9" fill="#EF4444" rx="1"/>
+<line x1="250.0" y1="269.5" x2="250.0" y2="299.6" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="244.5" y="275.4" width="11.0" height="18.3" fill="#EF4444" rx="1"/>
+<line x1="271.0" y1="274.7" x2="271.0" y2="299.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="265.5" y="280.6" width="11.0" height="13.1" fill="#22C55E" rx="1"/>
+<line x1="292.0" y1="259.0" x2="292.0" y2="286.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="286.5" y="264.9" width="11.0" height="15.7" fill="#22C55E" rx="1"/>
+<line x1="313.0" y1="259.0" x2="313.0" y2="274.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="307.5" y="264.9" width="11.0" height="3.9" fill="#EF4444" rx="1"/>
+<line x1="334.0" y1="255.1" x2="334.0" y2="274.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="328.5" y="261.0" width="11.0" height="7.8" fill="#22C55E" rx="1"/>
+<line x1="355.0" y1="255.1" x2="355.0" y2="273.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="349.5" y="261.0" width="11.0" height="6.5" fill="#EF4444" rx="1"/>
+<line x1="376.0" y1="256.4" x2="376.0" y2="273.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="370.5" y="262.3" width="11.0" height="5.2" fill="#22C55E" rx="1"/>
+<line x1="397.0" y1="256.4" x2="397.0" y2="272.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="391.5" y="262.3" width="11.0" height="3.9" fill="#EF4444" rx="1"/>
+<line x1="418.0" y1="235.5" x2="418.0" y2="272.1" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="412.5" y="241.4" width="11.0" height="24.8" fill="#22C55E" rx="1"/>
+<line x1="439.0" y1="183.2" x2="439.0" y2="247.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="433.5" y="189.1" width="11.0" height="52.3" fill="#22C55E" rx="1"/>
+<line x1="460.0" y1="164.9" x2="460.0" y2="195.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="454.5" y="170.8" width="11.0" height="18.3" fill="#22C55E" rx="1"/>
+<line x1="481.0" y1="149.2" x2="481.0" y2="176.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="475.5" y="155.1" width="11.0" height="15.7" fill="#22C55E" rx="1"/>
+<line x1="502.0" y1="125.7" x2="502.0" y2="161.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="496.5" y="131.5" width="11.0" height="23.5" fill="#22C55E" rx="1"/>
+<line x1="523.0" y1="94.3" x2="523.0" y2="137.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="517.5" y="100.2" width="11.0" height="31.4" fill="#22C55E" rx="1"/>
+<line x1="544.0" y1="94.3" x2="544.0" y2="121.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="538.5" y="100.2" width="11.0" height="15.7" fill="#EF4444" rx="1"/>
+<line x1="565.0" y1="110.0" x2="565.0" y2="155.7" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="559.5" y="115.8" width="11.0" height="34.0" fill="#EF4444" rx="1"/>
+<line x1="586.0" y1="144.0" x2="586.0" y2="187.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="580.5" y="149.8" width="11.0" height="31.4" fill="#EF4444" rx="1"/>
+<line x1="607.0" y1="175.3" x2="607.0" y2="221.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="601.5" y="181.2" width="11.0" height="34.0" fill="#EF4444" rx="1"/>
+<line x1="628.0" y1="209.3" x2="628.0" y2="255.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="622.5" y="215.2" width="11.0" height="34.0" fill="#EF4444" rx="1"/>
+<line x1="649.0" y1="246.6" x2="649.0" y2="268.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="643.5" y="249.2" width="11.0" height="13.1" fill="#EF4444" rx="1"/>
+<line x1="670.0" y1="240.1" x2="670.0" y2="264.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="664.5" y="244.0" width="11.0" height="18.3" fill="#22C55E" rx="1"/>
+<line x1="691.0" y1="201.5" x2="691.0" y2="249.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="685.5" y="207.4" width="11.0" height="36.6" fill="#22C55E" rx="1"/>
+<line x1="712.0" y1="164.9" x2="712.0" y2="213.3" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="706.5" y="170.8" width="11.0" height="36.6" fill="#22C55E" rx="1"/>
+<line x1="733.0" y1="128.3" x2="733.0" y2="176.7" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="727.5" y="134.2" width="11.0" height="36.6" fill="#22C55E" rx="1"/>
+<line x1="754.0" y1="89.0" x2="754.0" y2="140.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="748.5" y="94.9" width="11.0" height="39.2" fill="#22C55E" rx="1"/>
+<circle cx="439.0" cy="149.8" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="439.0" y="154.8" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">1</text>
+<circle cx="640.6" cy="181.2" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="640.6" y="186.2" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">2</text>
+<circle cx="649.0" cy="310.7" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="649.0" y="315.7" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">3</text>
+<circle cx="40.0" cy="425.0" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="40.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">1</text>
+<text x="62.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">Break an external SwPt, with space</text>
+<circle cx="315.0" cy="425.0" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="315.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">2</text>
+<text x="337.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">P/b to the broken SwPt</text>
+<circle cx="590.0" cy="425.0" r="13" fill="#38BDF8" fill-opacity=".18" stroke="#38BDF8"/><text x="590.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">3</text>
+<text x="612.0" y="430.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">Enter where price consolidated</text>
+<path d="M411.5 264.9 L619.6 264.9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 4" marker-end="url(#ah3)"/>
+</svg></div><figcaption>A long using the 1-2-3. The entry lines up recent consolidation, an earlier reversal and a static KL, all behind the broken SwPt. TP is the SwPt that pushed price back to the entry.</figcaption></figure>
+
+    <h3>① Wait for the market to break an external SwPt</h3>
+    <p>A real break has acceptance and space, in both time and price. You want price to hold beyond the SwPt with empty space between the level and the bars. Five bars is the preference. Two or three can work when there's enough price distance back to the pullback area. A wick that pokes through and closes straight back, especially with an engulfing candle, is exploring, not breaking.</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a wick below the swing low that closes back above is not a break. Right: price holds below the swing low with several bars of empty space, which is a break.">
+<rect x="10" y="10" width="410" height="280" rx="10" fill="#0D1117" stroke="#1E293B"/>
+<text x="215.0" y="38.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#EF4444" text-anchor="middle">NOT A BREAK: no space</text>
+<line x1="30.0" y1="170.0" x2="400.0" y2="170.0" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="398.0" y="164.0" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="end">swing low</text>
+<line x1="50.0" y1="85.0" x2="50.0" y2="130.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="42.0" y="90.0" width="16.0" height="30.0" fill="#EF4444" rx="1"/>
+<line x1="92.5" y1="110.0" x2="92.5" y2="170.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="84.5" y="120.0" width="16.0" height="40.0" fill="#EF4444" rx="1"/>
+<line x1="135.0" y1="130.0" x2="135.0" y2="165.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="127.0" y="135.0" width="16.0" height="25.0" fill="#22C55E" rx="1"/>
+<line x1="177.5" y1="120.0" x2="177.5" y2="145.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="169.5" y="125.0" width="16.0" height="10.0" fill="#22C55E" rx="1"/>
+<line x1="220.0" y1="120.0" x2="220.0" y2="155.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="212.0" y="125.0" width="16.0" height="25.0" fill="#EF4444" rx="1"/>
+<line x1="262.5" y1="145.0" x2="262.5" y2="195.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="254.5" y="150.0" width="16.0" height="25.0" fill="#EF4444" rx="1"/>
+<line x1="305.0" y1="120.0" x2="305.0" y2="180.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="297.0" y="125.0" width="16.0" height="50.0" fill="#22C55E" rx="1"/>
+<line x1="347.5" y1="100.0" x2="347.5" y2="130.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="339.5" y="105.0" width="16.0" height="20.0" fill="#22C55E" rx="1"/>
+<text x="215.0" y="282.0" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="middle">Dips under for one bar, then a bullish engulfing takes it right back</text>
+<rect x="440" y="10" width="410" height="280" rx="10" fill="#0D1117" stroke="#1E293B"/>
+<text x="645.0" y="38.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#22C55E" text-anchor="middle">A BREAK: acceptance + space</text>
+<line x1="460.0" y1="170.0" x2="830.0" y2="170.0" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="828.0" y="164.0" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="end">swing low</text>
+<rect x="619.1" y="170.0" width="154.5" height="17.0" fill="#38BDF8" fill-opacity=".12"/>
+<text x="696.4" y="182.5" font-family="'Exo 2',sans-serif" font-size="10.5" font-weight="600" fill="#38BDF8" text-anchor="middle">empty space</text>
+<line x1="480.0" y1="85.0" x2="480.0" y2="130.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="472.0" y="90.0" width="16.0" height="30.0" fill="#EF4444" rx="1"/>
+<line x1="510.9" y1="110.0" x2="510.9" y2="170.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="502.9" y="120.0" width="16.0" height="40.0" fill="#EF4444" rx="1"/>
+<line x1="541.8" y1="130.0" x2="541.8" y2="165.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="533.8" y="135.0" width="16.0" height="25.0" fill="#22C55E" rx="1"/>
+<line x1="572.7" y1="120.0" x2="572.7" y2="145.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="564.7" y="125.0" width="16.0" height="10.0" fill="#22C55E" rx="1"/>
+<line x1="603.6" y1="120.0" x2="603.6" y2="195.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="595.6" y="125.0" width="16.0" height="65.0" fill="#EF4444" rx="1"/>
+<line x1="634.5" y1="189.0" x2="634.5" y2="215.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="626.5" y="190.0" width="16.0" height="15.0" fill="#EF4444" rx="1"/>
+<line x1="665.5" y1="195.0" x2="665.5" y2="230.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="657.5" y="205.0" width="16.0" height="15.0" fill="#EF4444" rx="1"/>
+<line x1="696.4" y1="205.0" x2="696.4" y2="235.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="688.4" y="210.0" width="16.0" height="10.0" fill="#22C55E" rx="1"/>
+<line x1="727.3" y1="195.0" x2="727.3" y2="220.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="719.3" y="200.0" width="16.0" height="10.0" fill="#22C55E" rx="1"/>
+<line x1="758.2" y1="190.0" x2="758.2" y2="215.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="750.2" y="200.0" width="16.0" height="10.0" fill="#EF4444" rx="1"/>
+<line x1="789.1" y1="175.0" x2="789.1" y2="215.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="781.1" y="180.0" width="16.0" height="30.0" fill="#22C55E" rx="1"/>
+<text x="645.0" y="282.0" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="middle">Holds below with empty space, then pulls back toward the level</text>
+</svg></div><figcaption>A one-bar dip that snaps back isn't a break. Holding beyond the SwPt with empty space is.</figcaption></figure>
+
+    <h3>② Wait for the market to p/b to the broken SwPt</h3>
+    <p>Don't chase the break. Let price pull back to the SwPt it just broke, and look for your entry behind it. While it pulls back, you have time to map the trade.</p>
+
+    <h3>③ Enter at a price where the market previously consolidated</h3>
+    <p>Look left and find where price has already agreed on value. Stack as many of these as you can:</p>
+    <ul class="sub">
+      <li><b>Recent consolidation.</b> Where price clustered or traded sideways in the recent past. Coming from above (a long), use the upper end of that congestion. Coming from below (a short), use the bottom of it.</li>
+      <li><b>Earlier candlestick patterns.</b> Look even further back for where the market showed imbalance or reversal: a gap, a big tail, a 2x volume spike, an ejection.</li>
+      <li><b>Static KLs.</b> Levels that don't move:
+        <ul>
+          <li><strong>Volume Profile levels:</strong> New York POC, overnight POC, and older POCs such as November's</li>
+          <li><strong>Session levels:</strong> previous day's high, low and close, and overnight levels</li>
+          <li><strong>Hourly SwPts and gaps</strong> from the 1-hour chart</li>
+        </ul>
+      </li>
+    </ul>
+    <p style="margin-top:1em">The best entry is usually where the most of these line up.</p>
+  </div>
+</section>
+
+<section class="band" id="example">
+  <div class="wrap">
+    <h2>Worked example: Friday's long</h2>
+    <p>This is a trade reviewed late in the session.</p>
+    <ol class="steps">
+      <li><strong>Break.</strong> Price broke a SwPt on a bar with a bull gap and a 2x volume spike. It had both time (three bars that stayed above the SwPt) and decent distance, so it wasn't just a test.</li>
+      <li><strong>P/b.</strong> Price pulled back toward the broken SwPt. While it did, there was time to map everything out. About five minutes passed before price reached the entry.</li>
+      <li><strong>Enter where it consolidated.</strong> Behind the broken SwPt sat the New York POC from the prior session (a Volume Profile level), price clustering, the bull gap, and the middle of an earlier tail where the market had ejected. The entry went in that zone, below the broken high.</li>
+    </ol>
+    <p><strong>Direction check:</strong> after pulling back from buy-side liquidity, price printed a change of character and a break of structure back to the upside. It had also tagged +2 StDv on New York VWAP, and on that bar +2 StDv on overnight VWAP. The long side was confirmed.</p>
+    <p><strong>Target:</strong> the simple version was SwPt to SwPt, about 6 points of risk for about 17 points of profit. With a worst-case stop, the November POC still sat at about 2:1. Buy-side liquidity sat just above, which made it tempting to skip. The answer: take TP1 at the SwPt. Once that profit is better than 2:1, it doesn't matter if price gets turned away higher up.</p>
+    <p><strong>Speed:</strong> aim to work out where your order goes in under a minute, and place it in about 15 seconds. Trades like this one give you minutes, not seconds.</p>
+  </div>
+</section>
+
+<section class="band bonus" id="bonus">
+  <div class="wrap">
+    <span class="tag">BONUS</span>
+    <h2>Three White Soldiers, from HTF pattern to LTF entry</h2>
+    <p>The patterns you already recognize on the 1-minute chart show up on the 1-hour chart too. When you spot one there, it hands you the zone and the target. Then drop to the 1-minute chart to build the entry with the same 1-2-3, and your risk shrinks.</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A three-white-soldiers pattern on the 1-hour chart sets the zone and target; the 1-minute chart refines the entry and stop inside that zone.">
+<rect x="10" y="10" width="400" height="380" rx="10" fill="#0D1117" stroke="#1E293B"/><rect x="22" y="22" width="162" height="24" rx="12" fill="#38BDF8" fill-opacity=".14"/><text x="31.0" y="39.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">1-HOUR · SPOT IT</text>
+<rect x="198.0" y="186.9" width="202.0" height="46.2" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity=".5"/>
+<text x="398.0" y="253.3" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="end">ZONE: mid-soldiers + gap</text>
+<line x1="272.0" y1="117.7" x2="395.0" y2="117.7" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="398.0" y="97.5" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="end">TARGET: top of the soldiers</text>
+<line x1="55.0" y1="94.6" x2="55.0" y2="163.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="47.0" y="106.2" width="16.0" height="46.2" fill="#EF4444" rx="1"/>
+<line x1="86.0" y1="140.8" x2="86.0" y2="210.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="78.0" y="152.3" width="16.0" height="46.2" fill="#EF4444" rx="1"/>
+<line x1="117.0" y1="186.9" x2="117.0" y2="250.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="109.0" y="198.5" width="16.0" height="40.4" fill="#EF4444" rx="1"/>
+<line x1="148.0" y1="233.1" x2="148.0" y2="290.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="140.0" y="238.8" width="16.0" height="40.4" fill="#EF4444" rx="1"/>
+<line x1="179.0" y1="273.5" x2="179.0" y2="336.9" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="171.0" y="279.2" width="16.0" height="11.5" fill="#EF4444" rx="1"/>
+<line x1="210.0" y1="233.1" x2="210.0" y2="296.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="202.0" y="238.8" width="16.0" height="51.9" fill="#22C55E" rx="1"/>
+<line x1="241.0" y1="175.4" x2="241.0" y2="244.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="233.0" y="181.2" width="16.0" height="57.7" fill="#22C55E" rx="1"/>
+<line x1="272.0" y1="117.7" x2="272.0" y2="186.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="264.0" y="123.5" width="16.0" height="57.7" fill="#22C55E" rx="1"/>
+<line x1="303.0" y1="111.9" x2="303.0" y2="163.8" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="295.0" y="123.5" width="16.0" height="34.6" fill="#EF4444" rx="1"/>
+<line x1="334.0" y1="152.3" x2="334.0" y2="210.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="326.0" y="158.1" width="16.0" height="40.4" fill="#EF4444" rx="1"/>
+<line x1="365.0" y1="111.9" x2="365.0" y2="204.2" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="357.0" y="117.7" width="16.0" height="80.8" fill="#22C55E" rx="1"/>
+<ellipse cx="241" cy="210.0" rx="56" ry="98.07692307692308" fill="none" stroke="#E2E8F0" stroke-opacity=".35" stroke-dasharray="3 4"/>
+<text x="210.0" y="71.5" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="500" fill="#94A3B8" text-anchor="middle">three white soldiers</text>
+<text x="179.0" y="354.9" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="500" fill="#94A3B8" text-anchor="middle">swing low</text>
+<path d="M402 210 C 425 210, 430 200, 452 200" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38BDF8"/></marker></defs>
+<rect x="450" y="10" width="400" height="380" rx="10" fill="#0D1117" stroke="#1E293B"/><rect x="462" y="22" width="207" height="24" rx="12" fill="#38BDF8" fill-opacity=".14"/><text x="471.0" y="39.0" font-family="'Exo 2',sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="start">1-MINUTE · CONFIRM IT</text>
+<rect x="470.0" y="260.5" width="99.4" height="26.3" fill="#E2E8F0" fill-opacity="0.07" stroke="#E2E8F0" stroke-opacity=".5"/>
+<text x="474.0" y="301.8" font-family="'Exo 2',sans-serif" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="start">congestion to the left</text>
+<line x1="470.0" y1="267.8" x2="830.0" y2="267.8" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="474.0" y="254.5" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#E2E8F0" text-anchor="start">overnight POC</text>
+<line x1="720.5" y1="264.9" x2="830.0" y2="264.9" stroke="#22C55E" stroke-width="2" stroke-dasharray="0"/>
+<text x="828.0" y="280.9" font-family="'Exo 2',sans-serif" font-size="11.5" font-weight="700" fill="#22C55E" text-anchor="end">ENTRY</text>
+<line x1="570.0" y1="291.2" x2="830.0" y2="291.2" stroke="#EF4444" stroke-width="2" stroke-dasharray="0"/>
+<text x="582.0" y="306.2" font-family="'Exo 2',sans-serif" font-size="11" font-weight="600" fill="#EF4444" text-anchor="start">STOP: below the gap that lifted price</text>
+<line x1="492.0" y1="264.9" x2="492.0" y2="285.4" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="486.5" y="270.7" width="11.0" height="2.9" fill="#22C55E" rx="1"/>
+<line x1="513.5" y1="263.4" x2="513.5" y2="282.4" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="508.0" y="270.7" width="11.0" height="8.8" fill="#EF4444" rx="1"/>
+<line x1="535.0" y1="266.3" x2="535.0" y2="283.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="529.5" y="269.3" width="11.0" height="10.2" fill="#22C55E" rx="1"/>
+<line x1="556.5" y1="262.0" x2="556.5" y2="278.0" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="551.0" y="269.3" width="11.0" height="5.9" fill="#EF4444" rx="1"/>
+<line x1="578.0" y1="165.4" x2="578.0" y2="279.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="572.5" y="171.2" width="11.0" height="103.9" fill="#22C55E" rx="1"/>
+<line x1="599.5" y1="133.2" x2="599.5" y2="177.1" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="594.0" y="139.0" width="11.0" height="32.2" fill="#22C55E" rx="1"/>
+<line x1="621.0" y1="101.0" x2="621.0" y2="144.9" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="615.5" y="106.8" width="11.0" height="32.2" fill="#22C55E" rx="1"/>
+<line x1="642.5" y1="98.0" x2="642.5" y2="136.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="637.0" y="106.8" width="11.0" height="23.4" fill="#EF4444" rx="1"/>
+<line x1="664.0" y1="124.4" x2="664.0" y2="168.3" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="658.5" y="130.2" width="11.0" height="32.2" fill="#EF4444" rx="1"/>
+<line x1="685.5" y1="156.6" x2="685.5" y2="200.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="680.0" y="162.4" width="11.0" height="32.2" fill="#EF4444" rx="1"/>
+<line x1="707.0" y1="188.8" x2="707.0" y2="238.5" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="701.5" y="194.6" width="11.0" height="38.0" fill="#EF4444" rx="1"/>
+<line x1="728.5" y1="228.3" x2="728.5" y2="275.1" stroke="#EF4444" stroke-width="1.6"/>
+<rect x="723.0" y="232.7" width="11.0" height="23.4" fill="#EF4444" rx="1"/>
+<line x1="750.0" y1="250.2" x2="750.0" y2="276.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="744.5" y="253.2" width="11.0" height="2.9" fill="#22C55E" rx="1"/>
+<line x1="771.5" y1="212.2" x2="771.5" y2="257.6" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="766.0" y="216.6" width="11.0" height="36.6" fill="#22C55E" rx="1"/>
+<line x1="793.0" y1="168.3" x2="793.0" y2="221.0" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="787.5" y="174.1" width="11.0" height="42.4" fill="#22C55E" rx="1"/>
+<line x1="814.5" y1="121.5" x2="814.5" y2="178.5" stroke="#22C55E" stroke-width="1.6"/>
+<rect x="809.0" y="125.9" width="11.0" height="48.3" fill="#22C55E" rx="1"/>
+<rect x="486.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="508.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="529.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="551.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="572.5" y="342" width="11" height="30" fill="#2563EB"/>
+<rect x="594.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="615.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="637.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="658.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="680.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="701.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="723.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="744.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="766.0" y="358" width="11" height="14" fill="#334155"/>
+<rect x="787.5" y="358" width="11" height="14" fill="#334155"/>
+<rect x="809.0" y="358" width="11" height="14" fill="#334155"/>
+<text x="588.0" y="350.0" font-family="'Exo 2',sans-serif" font-size="11" font-weight="700" fill="#60A5FA" text-anchor="start">2x volume</text>
+<text x="828.0" y="332.2" font-family="'Exo 2',sans-serif" font-size="11" font-weight="500" fill="#94A3B8" text-anchor="end">reversal at the level ↑</text>
+<path d="M826.5 133 L826.5 66" stroke="#38BDF8" stroke-width="2" marker-end="url(#ah)"/>
+<text x="818.5" y="67.9" font-family="'Exo 2',sans-serif" font-size="11" font-weight="700" fill="#38BDF8" text-anchor="end">to 1H target</text>
+</svg></div><figcaption>Friday at 9 a.m. On the 1-hour chart: a swing low, then three white soldiers with a bull gap in the middle. The zone is the middle of the soldiers. The target is the top. On the 1-minute chart, the entry moved to the overnight POC where price had congested, with the stop below the bull gap and 2x volume spike that lifted price.</figcaption></figure>
+    <p>The three white soldiers didn't change the bigger direction. This is a quick SwPt-to-SwPt trade, and on the 1-hour chart it reached the top within one bar. The difference is in the risk:</p>
+    <figure><div class="sc"><svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Same 46-point target. Entering off the 1-hour chart risks 44 points, about 1 to 1. Refining on the 1-minute chart risks about 8.75 points, about 5 to 1.">
+<text x="225.0" y="24.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#E2E8F0" text-anchor="middle">Enter off the 1-hour chart</text>
+<rect x="150" y="54.7" width="150" height="112.7" fill="#22C55E" fill-opacity=".18" stroke="#22C55E"/>
+<rect x="150" y="167.5" width="150" height="107.8" fill="#EF4444" fill-opacity=".22" stroke="#EF4444"/>
+<text x="225.0" y="116.1" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#86EFAC" text-anchor="middle">46 pts target</text>
+<text x="225.0" y="226.4" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#FCA5A5" text-anchor="middle">44 pts risk</text>
+<line x1="130" y1="167.5" x2="320" y2="167.5" stroke="#E2E8F0" stroke-width="2"/>
+<text x="124.0" y="172.5" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="end">entry</text>
+<rect x="177.0" y="296.0" width="96" height="28" rx="14" fill="#334155" fill-opacity="0.5"/>
+<text x="225.0" y="315.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#E2E8F0" text-anchor="middle">≈ 1 : 1</text>
+<text x="635.0" y="24.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#E2E8F0" text-anchor="middle">Refine the entry on the 1-minute</text>
+<rect x="560" y="54.7" width="150" height="112.7" fill="#22C55E" fill-opacity=".18" stroke="#22C55E"/>
+<rect x="560" y="167.5" width="150" height="21.4" fill="#EF4444" fill-opacity=".22" stroke="#EF4444"/>
+<text x="635.0" y="116.1" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#86EFAC" text-anchor="middle">46 pts target</text>
+<text x="722.0" y="183.2" font-family="'Exo 2',sans-serif" font-size="14" font-weight="700" fill="#FCA5A5" text-anchor="start">8.75 pts risk</text>
+<line x1="540" y1="167.5" x2="730" y2="167.5" stroke="#E2E8F0" stroke-width="2"/>
+<text x="534.0" y="172.5" font-family="'Exo 2',sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="end">entry</text>
+<rect x="587.0" y="296.0" width="96" height="28" rx="14" fill="#38BDF8" fill-opacity="0.2"/>
+<text x="635.0" y="315.0" font-family="'Exo 2',sans-serif" font-size="14" font-weight="800" fill="#38BDF8" text-anchor="middle">≈ 5 : 1</text>
+</svg></div><figcaption>Same pattern, same roughly 46-point target. Off the 1-hour chart, the stop is 44 points. Refined on the 1-minute chart, it's about 8¾.</figcaption></figure>
+    <p>This is also why you mark the 1-hour gaps and SwPts before each session. They aren't just reference lines. They're static KLs for step ③, and the places where the 1-hour patterns form.</p>
+  </div>
+</section>
+
+<section class="band" id="mistakes">
+  <div class="wrap">
+    <h2>Common mistakes</h2>
+    <ul class="mist">
+      <li><strong>Trading against the 2 StDv read.</strong> Price tagged +2 StDv and you're shorting every pullback. Trade with the tag: look for 1-2-3 longs.</li>
+      <li><strong>Waiting for VWAP when the setup is already there.</strong> A valid 1-2-3 in the direction of the tag doesn't need price to return to value first.</li>
+      <li><strong>Reading the bands too early.</strong> Give VWAP time to mature before you trust them.</li>
+      <li><strong>A big target off a small SwPt.</strong> Internal SwPts pay small. Take profit at the SwPt that pushed price back to your entry.</li>
+      <li><strong>Calling a wick a break.</strong> No acceptance and no space means no break, and no step ①.</li>
+      <li><strong>Chasing the break.</strong> Step ② is the p/b. Let it come to you.</li>
+      <li><strong>Entering on a single line.</strong> Step ③ is about confluence: recent consolidation, earlier imbalance, and static KLs together.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="practice">
+  <div class="wrap">
+    <h2>Practice this week</h2>
+    <p>Run these in your simulator or on replay, then post your marked-up chart in the community.</p>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox" data-i="0"><span>Before the session, mark your static KLs: Volume Profile levels, session levels, and the 1-hour SwPts and gaps.</span></label></li>
+      <li><label><input type="checkbox" data-i="1"><span>After the first 30 minutes, check Globex VWAP. Write down which 2 StDv band price has tagged and your lean in one line.</span></label></li>
+      <li><label><input type="checkbox" data-i="2"><span>Find one break of an external SwPt with real space (①). Count the bars of space.</span></label></li>
+      <li><label><input type="checkbox" data-i="3"><span>As it pulls back (②), mark the recent consolidation, an earlier imbalance or reversal, and any static KL behind the broken SwPt.</span></label></li>
+      <li><label><input type="checkbox" data-i="4"><span>Place a simulated limit order where they line up (③). Set TP1 at the SwPt that pushed price back to your entry. Check it's at least 2:1.</span></label></li>
+      <li><label><input type="checkbox" data-i="5"><span>Label the trade as larger or smaller, and check your target matches it.</span></label></li>
+      <li><label><input type="checkbox" data-i="6"><span>Bonus: find a three white soldiers pattern on the 1-hour chart and build its entry on the 1-minute chart.</span></label></li>
+      <li><label><input type="checkbox" data-i="7"><span>Post your marked-up chart in the community.</span></label></li>
+    </ul>
+    <div class="prog" id="prog" aria-live="polite">0 of 8 done</div>
+  </div>
+</section>
+
+<section class="band" id="replay">
+  <div class="wrap">
+    <h2>Find it in the replay</h2>
+    <p>Times are from the start of the Q&amp;A recording. Some are approximate, within about 30 seconds.</p>
+    <table>
+      <thead><tr><th>Time</th><th>What's covered</th></tr></thead>
+      <tbody>
+        <tr><td>0:17:53</td><td>Globex +2 StDv at the start of the day, and a Friday morning short</td></tr>
+        <tr><td>0:21:19</td><td>Internal SwPt trades: take profit fast</td></tr>
+        <tr><td>0:24:37</td><td>The easiest target: the SwPt that created your entry</td></tr>
+        <tr><td>0:26:41</td><td>A break needs both time and price</td></tr>
+        <tr><td>0:29:17</td><td>Pattern size and timeframe decide the target</td></tr>
+        <tr><td>0:32:51</td><td>Which SwPt to use, major or minor</td></tr>
+        <tr><td>0:50:50</td><td>Back inside value after +2 StDv: the long-side focus</td></tr>
+        <tr><td>0:52:01</td><td>10 a.m.: New York −2 StDv, then +2 StDv, and the larger trend</td></tr>
+        <tr><td>0:59:43</td><td>Combining dynamic levels, static levels and candlestick patterns</td></tr>
+        <tr><td>1:04:15</td><td>How much empty space you want after a break</td></tr>
+        <tr><td>1:12:16</td><td>Entry confluence: the gap, NY POC, the tail, and congestion</td></tr>
+        <tr><td>1:14:21</td><td>The worked example, step by step</td></tr>
+        <tr><td>1:21:35</td><td>SwPt to SwPt with buy-side liquidity close by</td></tr>
+        <tr><td>1:23:16</td><td>The biggest clue: the 2 StDv direction</td></tr>
+        <tr><td>1:24:21</td><td>One, two, pullback, three</td></tr>
+        <tr><td>1:29:14</td><td>Bonus: Three White Soldiers on the 1-hour chart</td></tr>
+        <tr><td>1:34:53</td><td>Bonus: risk drops from 44 points to about 8¾</td></tr>
+        <tr><td>1:40:28</td><td>Sunday: watch the first 30 minutes, then check Globex 2 StDv</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <i class="mark flogo" role="img" aria-label="MarketEye"></i>
+    <p>Learn → Prove in Simulation → Trade with Funded Capital. Practice every concept in a simulator before you trade it with real or funded capital.</p>
+    <p>For education only. This is not financial advice, and examples from past sessions do not predict future results.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const boxes=[...document.querySelectorAll('#check input')];
+  const prog=document.getElementById('prog');
+  const KEY='me-qa-261212-check-v2';
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){saved=[]}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i]});
+  const update=()=>{
+    const done=boxes.filter(b=>b.checked).length;
+    prog.textContent=done+' of '+boxes.length+' done';
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}
+  };
+  boxes.forEach(b=>b.addEventListener('change',update));
+  update();
+}
+</script>
+</body>
+</html>
