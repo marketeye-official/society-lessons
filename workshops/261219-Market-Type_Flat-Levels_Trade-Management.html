@@ -133,7 +133,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
 </header>
 
 <nav class="nav" aria-label="Sections"><div class="scroll">
-  <a href="#type">1. Market type</a><a href="#vwap">Which VWAP</a><a href="#levels">2. Flat levels</a><a href="#stops">3. Stops</a><a href="#milestones">Milestones</a><a href="#exits">Trailing &amp; exits</a><a href="#screen">2:1 screen</a><a href="#alerts">Bonus: Alerts</a><a href="#funded">Bonus: Funded accounts</a><a href="#outlook">Outlook</a><a href="#mistakes">Mistakes</a><a href="#practice">Practice</a><a href="#replay">Replay times</a>
+  <a href="#type">1. Market type</a><a href="#vwap">Which VWAP</a><a href="#levels">2. Flat levels</a><a href="#stops">3. Stops</a><a href="#milestones">Milestones</a><a href="#exits">Trailing &amp; exits</a><a href="#screen">2:1 Trade Filter</a><a href="#alerts">Bonus: Alerts</a><a href="#funded">Bonus: Funded accounts</a><a href="#outlook">Outlook</a><a href="#mistakes">Mistakes</a><a href="#practice">Practice</a><a href="#replay">Replay times</a>
 </div></nav>
 
 <main>
@@ -148,7 +148,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
         <li><strong>Stops follow market type.</strong> Runaway: the current SwPt or gap, made on your entry. Balanced: the previous one, for more room.</li>
         <li><strong>Milestones:</strong> no stop changes before 2R, breakeven at 3R, and the target never moves.</li>
         <li><strong>Trail on structure</strong> (new gaps, confirmed breaks), not on pullbacks. <strong>Exit on a close</strong> beyond the SwPt instead of waiting for the hard stop.</li>
-        <li><strong>The 2:1 screen:</strong> if the SwPt-to-SwPt target can't pay 2:1, pass.</li>
+        <li><strong>The 2:1 Trade Filter:</strong> if the SwPt-to-SwPt target can't pay 2:1, pass.</li>
       </ul>
     </div>
   </div>
@@ -218,7 +218,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
     <h2>3. Managing the trade: stops follow market type</h2>
     <p>Stop levels come from two places: <strong>SwPts</strong> (internal ones count too) and <strong>gaps</strong>, such as a 3-bar gap pattern. Which one you use depends on the market type you named in Part 1.</p>
     <figure><img src="261219/fig-stops.svg" alt="Stop placement by market type. In a runaway market the stop goes at the current swing point made on entry. In a balanced market the stop goes at the previous swing point or gap for more room." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>In a runaway market, the stop goes at the current SwPt, the one created on your entry. In a balanced market, skip that one and use the previous SwPt or gap.</figcaption></figure>
-    <p>Inside 2 StDv the market needs room to breathe. If you won't give it that room, aim for a much smaller profit instead. Using the previous level makes the risk bigger, which is exactly why the 2:1 screen below matters.</p>
+    <p>Inside 2 StDv the market needs room to breathe. If you won't give it that room, aim for a much smaller profit instead. Using the previous level makes the risk bigger, which is exactly why the 2:1 Trade Filter below matters.</p>
   </div>
 </section>
 
@@ -247,7 +247,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
 
 <section class="band" id="screen">
   <div class="wrap">
-    <h2>The 2:1 screen</h2>
+    <h2>The 2:1 Trade Filter</h2>
     <p>Before any entry, measure the easy target: the next SwPt. Then measure the risk to the stop that fits the market type. If the trade can't pay at least 2:1, pass, however good the setup looks. Programs that fund traders want these easy SwPt-to-SwPt profits too.</p>
     <p>Example from the session: a short in a balanced market. Using the previous stop level meant 11 points of risk, and the SwPt-to-SwPt target was also about 11 points. That's 1:1, so it's a pass.</p>
     <div class="calc" id="rr">
@@ -323,7 +323,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
       <li><strong>Exiting on fear.</strong> A single engulfing bar isn't a close beyond the SwPt.</li>
       <li><strong>Holding through a close beyond the SwPt</strong> and waiting for the hard stop to take the bigger loss.</li>
       <li><strong>Mistaking an entry level for a stop level.</strong> A shelf that showed strong acceptance is where the conservative entry goes, not where your stop goes.</li>
-      <li><strong>Skipping the 2:1 screen.</strong> A good-looking setup at 1:1 is still a pass.</li>
+      <li><strong>Skipping the 2:1 Trade Filter.</strong> A good-looking setup at 1:1 is still a pass.</li>
     </ul>
   </div>
 </section>
@@ -337,7 +337,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
       <li><label><input type="checkbox" data-i="1"><span>On those same days, check which VWAP price respected: Globex, London or New York. Touches within 1–2 ticks count.</span></label></li>
       <li><label><input type="checkbox" data-i="2"><span>Zoom out and mark every V-shape and the flat shelves they left. Circle the shelves made by three or more SwPts.</span></label></li>
       <li><label><input type="checkbox" data-i="3"><span>Find one runaway day and mark the momentum trigger: the 2 StDv tag, the post-break high, and the break of that high.</span></label></li>
-      <li><label><input type="checkbox" data-i="4"><span>For three trades, set the stop by market type (current vs previous level), then run the 2:1 screen. Pass on any that fail.</span></label></li>
+      <li><label><input type="checkbox" data-i="4"><span>For three trades, set the stop by market type (current vs previous level), then run the 2:1 Trade Filter. Pass on any that fail.</span></label></li>
       <li><label><input type="checkbox" data-i="5"><span>Manage one simulated trade by the milestones: hands off to 2R, breakeven at 3R, target unchanged.</span></label></li>
       <li><label><input type="checkbox" data-i="6"><span>Set up a SwPt-break alert and a p/b alert in TradingView before your next session.</span></label></li>
       <li><label><input type="checkbox" data-i="7"><span>Post your marked-up chart in the community.</span></label></li>
@@ -415,7 +415,7 @@ footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
     const risk=Math.abs(e-s),rew=Math.abs(t-e);
     if(risk===0||rew===0||(s-e)*(t-e)>=0){o.textContent='The stop and the target need to be on opposite sides of the entry.';return}
     const r=rew/risk,side=t>e?'Long':'Short';
-    if(r>=2){o.className='out ok';o.textContent=side+': '+f(risk)+' pts risk for '+f(rew)+' pts. That\'s '+f(r,1)+':1, so it passes the screen.'}
+    if(r>=2){o.className='out ok';o.textContent=side+': '+f(risk)+' pts risk for '+f(rew)+' pts. That\'s '+f(r,1)+':1, so it passes the filter.'}
     else{o.className='out no';o.textContent=side+': '+f(risk)+' pts risk for '+f(rew)+' pts. That\'s '+f(r,1)+':1, so pass. You\'d need the target '+f(risk*2-rew)+' pts further away.'}
   };
   ['rrE','rrS','rrT'].forEach(id=>$(id).addEventListener('input',rr));rr();
