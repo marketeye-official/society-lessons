@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the Market, Map the Levels, Manage the Trade</title>
+<meta name="claude:search" content="A dark-themed trading lesson page recapping a weekly Q&amp;A: how to tell a runaway market from a balanced one with VWAP standard deviation bands, how swing points form flat support and resistance shelves, and how to place, trail and exit stops. Readers scroll illustrated chart diagrams, use a risk-reward and a consistency calculator, and tick off a practice checklist. Also known as a workshop recap or study guide.">
+<meta name="description" content="MarketEye Saturday Q&amp;A recap: tell a runaway market from a balanced one, find the flat levels SwPts leave behind, and manage stops, milestones and exits by market type. Bonus: TradingView alerts and funded account rules.">
+<meta property="og:title" content="Read the Market, Map the Levels, Manage the Trade">
+<meta property="og:description" content="MarketEye Saturday Q&amp;A recap: tell a runaway market from a balanced one, find the flat levels SwPts leave behind, and manage stops, milestones and exits by market type. Bonus: TradingView alerts and funded account rules.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm mentor, a trader's desk notebook. Clear, no hype.
+   IDEA: two charts side by side: the big picture sets the plan, the small chart sets the price
+   COLOUR and TYPE: MarketEye navy, cyan accent, royal blue CTA; Orbitron / Exo 2 / DM Sans
+   LAYOUT: single reading column up to 860px, wide figures, sticky section links on desktop */
+:root{color-scheme:dark;--bg:#0D1117;--sf:#131E2B;--sf2:#0F1923;--bd:#1E293B;--ink:#E2E8F0;--mut:#94A3B8;--cy:#38BDF8;--rb:#2563EB;--up:#22C55E;--dn:#EF4444}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",sans-serif;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3.2vw,32px);color:#F8FAFC}
+h3{font-size:19px;color:var(--cy);margin-top:1.4em}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--cy)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--bd)}
+figure{margin:28px 0;background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:16px}
+figure svg{display:block;width:100%;height:auto}
+@media(max-width:640px){figure .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}figure .sc svg{min-width:600px}}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.hero{padding:clamp(36px,6vw,72px) 0 24px;background:radial-gradient(ellipse at 80% 0%,rgba(56,189,248,.14),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(37,99,235,.14),transparent 55%)}
+.brand{font-family:Orbitron,sans-serif;font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--cy);margin-bottom:18px}
+.brand span{color:var(--ink)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);color:#F8FAFC;margin-bottom:14px}
+.meta{color:var(--mut);font-size:15px;margin-bottom:20px}
+.lead{font-size:19px;max-width:66ch}
+
+.nav{position:relative;z-index:5;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-block:1px solid var(--bd)}
+.nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,18px);max-width:1000px;margin:0 auto}
+.nav a{flex:none;font:600 14px "Exo 2",sans-serif;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--sf)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+
+.take{background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--cy);border-radius:12px;padding:22px 24px;margin-top:8px}
+.take h3{margin:0 0 10px}
+.take ul{margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:20px 0}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.card h4{font:700 16px "Exo 2",sans-serif;margin:0 0 8px;color:#F8FAFC}
+.card p{margin:0;color:#CBD5E1;font-size:16px}
+.tag{display:inline-block;font:700 12px "Exo 2",sans-serif;padding:3px 9px;border-radius:999px;margin-bottom:10px;background:rgba(56,189,248,.14);color:var(--cy)}
+
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px 18px 16px 58px;position:relative;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:rgba(56,189,248,.16);color:var(--cy);font:700 14px "Exo 2",sans-serif;display:grid;place-items:center}
+
+.quote{border-left:3px solid var(--rb);padding:6px 0 6px 18px;color:#CBD5E1;font-style:italic;margin:20px 0}
+
+.mist{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.mist li{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:0}
+.mist strong{color:#FCA5A5}
+
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{margin:0}
+.check label{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--cy);flex:none}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.check input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.prog{color:var(--mut);font-size:14px;margin-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font:700 13px "Exo 2",sans-serif;color:var(--mut)}
+td:first-child{font-family:"Exo 2",sans-serif;font-weight:700;color:var(--cy);white-space:nowrap;width:90px}
+@media(max-width:600px){table{font-size:14px}}
+
+footer{border-top:1px solid var(--bd);padding:36px 0 48px;color:var(--mut);font-size:14px}
+footer .brand{margin-bottom:10px}
+
+
+.logo{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-bottom:22px}
+.logo img{display:block;width:clamp(180px,30vw,240px);height:auto}
+.logo span{font:600 14px "Exo 2",sans-serif;color:var(--mut);padding-left:18px;border-left:1px solid var(--bd)}
+@media(max-width:480px){.logo{flex-direction:column;align-items:flex-start;gap:8px}.logo span{border-left:0;padding-left:0}}
+footer .flogo{display:block;width:180px;height:auto;margin-bottom:14px}
+.bonus{background:linear-gradient(180deg,rgba(37,99,235,.10),transparent 60%)}
+.bonus .tag{background:rgba(37,99,235,.22);color:#93C5FD}
+.rule{background:var(--sf);border:1px solid var(--cy);border-radius:12px;padding:18px 22px;margin:22px 0;font:600 18px/1.45 "Exo 2",sans-serif;color:#F8FAFC}
+.rule span{display:block;font:700 12px "Exo 2",sans-serif;color:var(--cy);margin-bottom:6px}
+.sub{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.sub>li{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:0;font-size:16px}
+.sub ul{margin:8px 0 0}.sub ul li{margin-bottom:4px}
+.sub b{color:var(--cy)}
+
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:20px 0}
+.cmp .card h4{font-size:17px}
+.cmp dl{margin:10px 0 0;display:grid;gap:8px}
+.cmp dt{font:700 12px "Exo 2",sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.cmp dd{margin:0;color:#CBD5E1;font-size:15.5px}
+.card.run{border-top:3px solid var(--up)} .card.bal{border-top:3px solid var(--cy)}
+.calc{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin:22px 0}
+.calc h3{margin:0 0 6px}
+.calc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.calc label{display:flex;flex-direction:column;gap:6px;font:600 13px "Exo 2",sans-serif;color:var(--mut)}
+.calc input{background:var(--sf2);border:1px solid var(--bd);border-radius:8px;color:var(--ink);font:500 17px "DM Sans",sans-serif;padding:10px 12px;min-height:44px;width:100%}
+.calc input:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.out{border-radius:10px;padding:14px 16px;font:600 16px/1.45 "Exo 2",sans-serif;background:var(--sf2);border:1px solid var(--bd)}
+.out.ok{border-color:var(--up);color:#86EFAC}.out.no{border-color:var(--dn);color:#FCA5A5}
+.next{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(37,99,235,.12));border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin-top:22px}
+.next .tag{margin-bottom:6px}
+.next p{margin:0;color:#CBD5E1}
+.dated{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="logo"><img src="https://raw.githubusercontent.com/marketeye-official/marketeye-site/main/MarketEye-Logo-1.03c-Gradient-horizontal.png" alt="MarketEye" width="240" height="39"><span>Saturday Q&amp;A recap</span></div>
+    <h1>Read the Market, Map the Levels, Manage the Trade</h1>
+    <p class="lead" style="font-weight:600;color:#F8FAFC;margin-bottom:8px">Runaway or balanced decides everything that comes after it.</p>
+    <div class="meta">From the weekly Q&amp;A, Saturday, December 19, 2026 · about a 14-minute read</div>
+    <p class="lead">Most of Saturday's trade reviews ended at the same question: what kind of market was this? Once you know whether the market is running away or rotating inside value, the rest follows: which trades to take, where the flat levels are, where the stop goes, and when it moves.</p>
+    <figure><img src="261219/fig-market_type.svg" alt="Two charts. Left: a runaway market, price above the plus two standard deviation band and still making new highs. Right: a balanced market, price rotating back and forth inside the shaded value area around VWAP." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>Same VWAP, two different markets. On the left, price stays beyond +2 StDv and keeps making new highs. On the right, price rotates inside the shaded area. Each one gets its own entries, stops and targets.</figcaption></figure>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#type">1. Market type</a><a href="#vwap">Which VWAP</a><a href="#levels">2. Flat levels</a><a href="#stops">3. Stops</a><a href="#milestones">Milestones</a><a href="#exits">Trailing &amp; exits</a><a href="#screen">2:1 screen</a><a href="#alerts">Bonus: Alerts</a><a href="#funded">Bonus: Funded accounts</a><a href="#outlook">Outlook</a><a href="#mistakes">Mistakes</a><a href="#practice">Practice</a><a href="#replay">Replay times</a>
+</div></nav>
+
+<main>
+<section class="band" style="border-top:0">
+  <div class="wrap">
+    <div class="take">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li><strong>Name the market first.</strong> <strong>Runaway</strong>: beyond 2 StDv and still breaking highs (or lows) out there. <strong>Balanced</strong>: inside 2 StDv, rotating in and around value.</li>
+        <li><strong>Balanced markets: trade the edges, never the middle.</strong> Wait for price to leave the shaded area, pull back, and confirm.</li>
+        <li><strong>SwPts create flat levels.</strong> Where several SwPts line up, you get a shelf. That shelf is your most conservative entry.</li>
+        <li><strong>Stops follow market type.</strong> Runaway: the current SwPt or gap, made on your entry. Balanced: the previous one, for more room.</li>
+        <li><strong>Milestones:</strong> no stop changes before 2R, breakeven at 3R, and the target never moves.</li>
+        <li><strong>Trail on structure</strong> (new gaps, confirmed breaks), not on pullbacks. <strong>Exit on a close</strong> beyond the SwPt instead of waiting for the hard stop.</li>
+        <li><strong>The 2:1 screen:</strong> if the SwPt-to-SwPt target can't pay 2:1, pass.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="type">
+  <div class="wrap">
+    <h2>1. What kind of market is this?</h2>
+    <p>Before you look for an entry, answer one question: is the market <strong>running away</strong>, or is it <strong>balanced</strong>? The VWAP StDv bands answer it for you.</p>
+    <div class="cmp">
+      <div class="card run"><span class="tag" style="background:rgba(34,197,94,.14);color:#86EFAC">Runaway / breakaway</span><h4>Moving away from value</h4>
+        <dl><dt>Where price is</dt><dd>Beyond 2 StDv, and it keeps breaking the highs (or lows) it made out there.</dd>
+        <dt>What you trade</dt><dd>Pullbacks in the trend's direction. If price is hugging +2 StDv, don't look for shorts.</dd>
+        <dt>Stops</dt><dd>The current SwPt or gap, made on your entry. It can trail up fast.</dd>
+        <dt>Targets</dt><dd>Go for 3R, especially early in the move.</dd></dl></div>
+      <div class="card bal"><span class="tag">Ranging / balanced</span><h4>Rotating inside value</h4>
+        <dl><dt>Where price is</dt><dd>Inside 2 StDv, often within 1 StDv of VWAP (the shaded area), going back and forth.</dd>
+        <dt>What you trade</dt><dd>The edges: support, resistance and the bands. Never the middle of the range.</dd>
+        <dt>Stops</dt><dd>The previous SwPt or gap, for more wiggle room.</dd>
+        <dt>Targets</dt><dd>SwPt to SwPt, and smaller. Pass if it can't pay 2:1.</dd></dl></div>
+    </div>
+    <div class="rule"><span>Rule</span>If price is still inside the shaded area, wait. Let it get out, pull back, and go. Then trade in the direction it's going.</div>
+    <p>The middle of a range is the spot that's close to neither +1 StDv nor VWAP. Even with a confirmation bar there, pass. A real support level gets tapped and price goes. If price keeps dancing around a level, the level isn't holding.</p>
+
+    <h3>If you only want runaway days</h3>
+    <p>Some traders do best when the market really runs. If that's you, wait for three things before trading:</p>
+    <figure><img src="261219/fig-trigger.svg" alt="Momentum-day trigger. Price tags plus two standard deviations, makes a high, pulls back, then breaks that post-break high. From there the market is treated as a runaway market." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>The momentum-day trigger. ① Price tags 2 StDv. ② It makes a high after the tag. ③ It breaks that high. From there, momentum usually carries the trades, and anything that falls back into the shaded area is a pass.</figcaption></figure>
+    <p>There's a trade-off. Most days don't run, so you'll sit out most sessions. Wednesday-style sideways days are the norm. You save your bullets for the days that really move, and those days can pay well. If you trade a funded account, check the consistency rule first (see the bonus section): one huge day can delay your payout.</p>
+    <h3>Gap trades follow the same read</h3>
+    <p>Take the gap p/b when price is <strong>hugging 2 StDv</strong> in the direction of the larger trend, or moving away from 1 StDv toward 2. When price is <strong>coming back inside</strong> 2 StDv, skip it, even if this one happened to work.</p>
+  </div>
+</section>
+
+<section class="band" id="vwap">
+  <div class="wrap">
+    <h2>Which VWAP do you read it from?</h2>
+    <p>The market-type read only works against a VWAP the market is actually respecting. You have two good options:</p>
+    <ol class="steps">
+      <li><strong>Globex VWAP alone.</strong> It covers all 24 hours. Most traders now use it, because so much of the trading starts in Asia. Using just this one is fine.</li>
+      <li><strong>Individual session VWAPs</strong> (Asia, London, New York), turned on once each has <strong>matured</strong>. For New York, ignore it for the first 30 minutes. Indicators that start with the session make sense from about 10:00–10:30 a.m. ET.</li>
+    </ol>
+    <figure><img src="261219/fig-respect.svg" alt="Two examples. Left: price touches a session VWAP band within a tick or two and turns, so that VWAP is respected. Right: price pierces the band by several points with a long tail, so it is not respected." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>How to tell if a session VWAP is being respected. On the left, price touches the band within a tick or two and turns, so you follow it. On the right, it misses by several points with a long tail, so look at another session's VWAP.</figcaption></figure>
+    <p>Don't work this out during live trading. Mark up previous days, and check which session's VWAP the market adhered to and when. Then decide how you'll add session VWAPs to your routine.</p>
+    <p class="dated">A bit of history: before 24-hour trading, VWAP was only calculated for New York. The opening range went from the first two minutes to the first five, and the initial balance was always the first hour. That's why the chart tends to clean up after the first half hour.</p>
+  </div>
+</section>
+
+<section class="band" id="levels">
+  <div class="wrap">
+    <h2>2. SwPts create flat levels</h2>
+    <p>Set VWAP aside for a moment and look at SwPts alone. Every time the market turns at the same place, it leaves a horizontal level. It taps it and drops, taps it and drops again. Later, once price has broken through with acceptance, it taps the same level from the other side and holds.</p>
+    <figure><img src="261219/fig-shelf.svg" alt="Four swing points line up at one price and form a flat shelf. After a later swing point breaks, price pulls back past two aggressive levels without confirmation and fills a limit order on the shelf, then a reversal bar adds the rest." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>Four SwPts at one price make a flat shelf. After a SwPt higher up breaks, price pulls back past two aggressive levels with no confirmation bar. The shelf fills the limit order, and a reversal bar adds the rest.</figcaption></figure>
+    <h3>How to use the shelf</h3>
+    <ul class="sub">
+      <li><b>Most conservative entry.</b> The shelf made by several SwPts is where your blanket limit order goes. Place it as soon as the SwPt breaks. You don't have to watch the p/b come down to it.</li>
+      <li><b>Size.</b> Start with ½ size or less (for example, 2 of 5 contracts). Add the rest after a reversal bar, with a limit at the middle of that bar. If you already have profits locked in for the day, a full-size order at the shelf is reasonable.</li>
+      <li><b>Every other level needs confirmation.</b> On the way down to the shelf, a level with no reversal bar means no trade.</li>
+      <li><b>Resistance becomes support.</b> When price gaps above a resistance shelf and gets acceptance, that shelf becomes the support where your conservative long sits.</li>
+    </ul>
+    <div class="quote">Zoom out first. Find the V-shapes, then the flat shelves those V-shapes leave behind. If a level is easy for you to see, everybody else sees it too.</div>
+    <div class="next"><span class="tag">Coming next</span><p><strong>Support &amp; Resistance</strong> gets its own full lesson, with "SwPts create flat levels" at its center.</p></div>
+  </div>
+</section>
+
+<section class="band" id="stops">
+  <div class="wrap">
+    <h2>3. Managing the trade: stops follow market type</h2>
+    <p>Stop levels come from two places: <strong>SwPts</strong> (internal ones count too) and <strong>gaps</strong>, such as a 3-bar gap pattern. Which one you use depends on the market type you named in Part 1.</p>
+    <figure><img src="261219/fig-stops.svg" alt="Stop placement by market type. In a runaway market the stop goes at the current swing point made on entry. In a balanced market the stop goes at the previous swing point or gap for more room." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>In a runaway market, the stop goes at the current SwPt, the one created on your entry. In a balanced market, skip that one and use the previous SwPt or gap.</figcaption></figure>
+    <p>Inside 2 StDv the market needs room to breathe. If you won't give it that room, aim for a much smaller profit instead. Using the previous level makes the risk bigger, which is exactly why the 2:1 screen below matters.</p>
+  </div>
+</section>
+
+<section class="band" id="milestones">
+  <div class="wrap">
+    <h2>Milestones: when the stop moves (and when the target doesn't)</h2>
+    <figure><img src="261219/fig-ladder.svg" alt="Trade management milestones on an R scale. Leave the stop alone until 2R. At 2R you may nudge it up a little. At 3R move it to breakeven. The original target never moves." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>The R ladder. Before 2R, hands off. At 2R you may nudge the stop up a little. At 3R the stop goes to breakeven. The target stays where you set it the whole time.</figcaption></figure>
+    <ol class="steps">
+      <li><strong>Before 2R:</strong> don't even consider moving the stop.</li>
+      <li><strong>At 2R:</strong> it's reasonable to move the stop up a little. Moving the stop closer is <em>not</em> a reason to pull the target in. Keep the original target.</li>
+      <li><strong>At 3R:</strong> move the stop to breakeven, even if the target hasn't been hit. A trade that went 3R your way shouldn't turn into a loss. That hurts emotionally, and with some funded accounts it also eats your drawdown. Taking profit at 3R is fine too.</li>
+      <li><strong>Runaway markets:</strong> aim for 3R instead of 2R, especially when the move is just starting.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="exits">
+  <div class="wrap">
+    <h2>Trailing and exits: act on structure, not on nerves</h2>
+    <figure><img src="261219/fig-trail.svg" alt="Trailing a stop on structure. Bars that close below the prior high leave the stop where it is. A bar that closes above the high confirms the break, and the stop steps up. It steps again when a new gap or swing point is confirmed." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>Trailing on structure. While bars close below the prior high, the stop stays. A close above the high confirms the break, and the stop steps up. It steps again on the next new gap or confirmed SwPt.</figcaption></figure>
+    <p>In a runaway market you can bring the stop up quickly, but only on <strong>confirmed</strong> structure: a bar that closes above the prior high, or a new gap that forms. A bar that pokes above the high and closes back below doesn't count. A bearish engulfing bar on its own isn't a reason to exit either.</p>
+    <figure><img src="261219/fig-exit.svg" alt="Exiting on a close. A long trade has a hard stop at the previous level. When a bar closes below the swing point, the trade is closed at that close instead of waiting for the hard stop. Re-entry needs a fresh confirmation bar." width="860" style="display:block;width:100%;height:auto;border-radius:10px" loading="lazy"><figcaption>Exit on the close. The hard stop sits at the previous level to survive a wick. When a bar closes below the SwPt, close the trade at that close. Re-enter only after a fresh confirmation bar.</figcaption></figure>
+    <div class="rule"><span>Rule</span>If a bar closes beyond the relevant SwPt, close the trade. Don't wait for the hard stop. You can always get back in on a fresh confirmation, for example at +1 StDv.</div>
+  </div>
+</section>
+
+<section class="band" id="screen">
+  <div class="wrap">
+    <h2>The 2:1 screen</h2>
+    <p>Before any entry, measure the easy target: the next SwPt. Then measure the risk to the stop that fits the market type. If the trade can't pay at least 2:1, pass, however good the setup looks. Programs that fund traders want these easy SwPt-to-SwPt profits too.</p>
+    <p>Example from the session: a short in a balanced market. Using the previous stop level meant 11 points of risk, and the SwPt-to-SwPt target was also about 11 points. That's 1:1, so it's a pass.</p>
+    <div class="calc" id="rr">
+      <h3>Check a trade</h3>
+      <p style="margin:0;color:var(--mut);font-size:15px">Enter prices for a long or a short. The stop and the target need to be on opposite sides of the entry.</p>
+      <div class="row">
+        <label>Entry<input type="number" step="0.25" inputmode="decimal" id="rrE" value="7240"></label>
+        <label>Stop<input type="number" step="0.25" inputmode="decimal" id="rrS" value="7234.25"></label>
+        <label>SwPt target<input type="number" step="0.25" inputmode="decimal" id="rrT" value="7255"></label>
+      </div>
+      <div class="out" id="rrOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band bonus" id="alerts">
+  <div class="wrap">
+    <span class="tag">Bonus</span>
+    <h2>TradingView alerts for traders with a day job</h2>
+    <p>If work keeps you away from the screen, let alerts watch the levels for you. They can also help if you tend to overtrade, because you only look when something has happened.</p>
+    <ol class="steps">
+      <li><strong>Alert on the SwPt break.</strong> Once the opening range is in, hover the price axis at the SwPt, click <b>+</b>, then <b>Add alert</b>. Set it to <b>Crossing</b> in the break direction and trigger <b>Only once</b>.</li>
+      <li><strong>Place the conservative limit.</strong> When that alert fires, put your first (½ size or less) limit on the shelf. That order doesn't need watching.</li>
+      <li><strong>Alert on the p/b.</strong> After the break has acceptance, set a second alert at the same level for the cross back, triggered <b>Once per bar close</b>.</li>
+      <li><strong>Now watch.</strong> The second alert is your cue to sit down and look for the reversal bar that resumes the trend. That's the entry that needs your eyes.</li>
+      <li><strong>Let the market pick a side.</strong> Right-click the VWAP indicator, choose <b>Add alert</b>, and pick price crossing the upper (or lower) band 2 for the session you trade.</li>
+      <li><strong>TP1 alert.</strong> When TP1 hits, you can move the stop to breakeven from your phone without going back to the charts.</li>
+    </ol>
+    <p class="dated">Alerts that never expire keep firing every time price touches the level, which gets noisy fast. Use Only once or Once per bar close.</p>
+  </div>
+</section>
+
+<section class="band bonus" id="funded">
+  <div class="wrap">
+    <span class="tag">Bonus</span>
+    <h2>Funded account rules that change how you trade</h2>
+    <p>Every program is different, and the rules change often. Read yours before you size up. Three rules matter most:</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Consistency</span><h4>Your biggest day has a cap</h4><p>Many programs require your largest day to stay under about 30–40% of total profit before they pay that cycle. The money isn't lost. You just have to keep building the total before you can withdraw.</p></div>
+      <div class="card"><span class="tag">Drawdown</span><h4>Closed losses or open profit?</h4><p>Some programs only count closed losses. Others trail your open profit during the day, so a winner that gives back gains shrinks your drawdown even if you never take a loss. With those, take profit earlier.</p></div>
+      <div class="card"><span class="tag">Payouts</span><h4>Early payouts are capped</h4><p>Many programs now cap the first few payouts at around $1,000–$1,500. After enough total withdrawals, some move you to a live account with a profit split and far fewer rules.</p></div>
+    </div>
+    <p>One way to handle consistency on a runaway day: lock in a set amount (say $1,500) and walk away, then let smaller days carry the rest of the cycle. For example, four $500 days plus one $1,500 day is $3,500, and the big day is about 43% of it: over both a 30% and a 40% limit. Capping the big day nearer $1,000 brings it to about 33%. Check your own numbers below.</p>
+    <div class="calc" id="cons">
+      <h3>Consistency check</h3>
+      <div class="row">
+        <label>Largest single day ($)<input type="number" step="50" inputmode="decimal" id="cBig" value="3500"></label>
+        <label>Total profit this cycle ($)<input type="number" step="50" inputmode="decimal" id="cTot" value="4500"></label>
+        <label>Program's limit (%)<input type="number" step="1" inputmode="decimal" id="cPct" value="33"></label>
+      </div>
+      <div class="out" id="cOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="outlook">
+  <div class="wrap">
+    <h2>Market outlook into next week</h2>
+    <p class="dated">Written for Monday, December 21, 2026. This goes out of date quickly.</p>
+    <p>Friday closed holding above 1 StDv, which makes continuation more likely. On the 1-hour chart, price went straight through the sideways area that looked like a pause, and past the high-volume SwPt. The next likely congestion is <strong>7,500</strong>, where three things line up: <strong>quarterly VWAP</strong>, the <strong>upper boundary of the down-sloping parallel channel</strong>, and the round number.</p>
+  </div>
+</section>
+
+<section class="band" id="mistakes">
+  <div class="wrap">
+    <h2>Common mistakes</h2>
+    <ul class="mist">
+      <li><strong>Trading the middle of the range.</strong> Near neither +1 StDv nor VWAP is a no-trade zone, even with a confirmation bar.</li>
+      <li><strong>Taking runaway trades in a balanced market.</strong> Price came back inside 2 StDv and you still took the gap p/b.</li>
+      <li><strong>The wrong stop for the market type.</strong> A tight "current" stop inside value gets wicked out. Use the previous level, or take a smaller target.</li>
+      <li><strong>Moving the stop before 2R,</strong> and then getting tagged out on a normal p/b.</li>
+      <li><strong>Pulling the target in because the stop moved.</strong> The target stays.</li>
+      <li><strong>Exiting on fear.</strong> A single engulfing bar isn't a close beyond the SwPt.</li>
+      <li><strong>Holding through a close beyond the SwPt</strong> and waiting for the hard stop to take the bigger loss.</li>
+      <li><strong>Mistaking an entry level for a stop level.</strong> A shelf that showed strong acceptance is where the conservative entry goes, not where your stop goes.</li>
+      <li><strong>Skipping the 2:1 screen.</strong> A good-looking setup at 1:1 is still a pass.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="practice">
+  <div class="wrap">
+    <h2>Practice this week</h2>
+    <p>Run these in your simulator or on replay, then post your marked-up chart in the community.</p>
+    <ul class="check" id="check">
+      <li><label><input type="checkbox" data-i="0"><span>For each of the last five sessions, label the morning as runaway or balanced, and mark when it changed.</span></label></li>
+      <li><label><input type="checkbox" data-i="1"><span>On those same days, check which VWAP price respected: Globex, London or New York. Touches within 1–2 ticks count.</span></label></li>
+      <li><label><input type="checkbox" data-i="2"><span>Zoom out and mark every V-shape and the flat shelves they left. Circle the shelves made by three or more SwPts.</span></label></li>
+      <li><label><input type="checkbox" data-i="3"><span>Find one runaway day and mark the momentum trigger: the 2 StDv tag, the post-break high, and the break of that high.</span></label></li>
+      <li><label><input type="checkbox" data-i="4"><span>For three trades, set the stop by market type (current vs previous level), then run the 2:1 screen. Pass on any that fail.</span></label></li>
+      <li><label><input type="checkbox" data-i="5"><span>Manage one simulated trade by the milestones: hands off to 2R, breakeven at 3R, target unchanged.</span></label></li>
+      <li><label><input type="checkbox" data-i="6"><span>Set up a SwPt-break alert and a p/b alert in TradingView before your next session.</span></label></li>
+      <li><label><input type="checkbox" data-i="7"><span>Post your marked-up chart in the community.</span></label></li>
+    </ul>
+    <div class="prog" id="prog" aria-live="polite">0 of 8 done</div>
+  </div>
+</section>
+
+<section class="band" id="replay">
+  <div class="wrap">
+    <h2>Find it in the replay</h2>
+    <p>Times are from the start of the Q&amp;A recording. Some are approximate, within about 30 seconds.</p>
+    <table>
+      <thead><tr><th>Time</th><th>What's covered</th></tr></thead>
+      <tbody>
+        <tr><td>0:21:47</td><td>Which VWAP: Globex alone, or session VWAPs as they mature</td></tr>
+        <tr><td>0:26:05</td><td>Runaway-only trading: the 2 StDv tag and the break of the post-break high</td></tr>
+        <tr><td>0:28:25</td><td>Funded accounts: how consistency rules affect payouts</td></tr>
+        <tr><td>0:30:29</td><td>Drawdown that counts open profit given back</td></tr>
+        <tr><td>0:37:00</td><td>Payout caps and moving up to a live account</td></tr>
+        <tr><td>0:43:36</td><td>Setting TradingView alerts, step by step</td></tr>
+        <tr><td>0:51:27</td><td>Alert trigger settings and TP1 alerts</td></tr>
+        <tr><td>0:55:37</td><td>Moving the stop fast in a runaway market</td></tr>
+        <tr><td>0:57:30</td><td>Runaway: current stop level. Balanced: previous stop level</td></tr>
+        <tr><td>1:00:02</td><td>Trailing the stop on gaps and confirmed breaks</td></tr>
+        <tr><td>1:02:18</td><td>Keep the target when the stop moves</td></tr>
+        <tr><td>1:03:38</td><td>The 2R and 3R milestones, and breakeven</td></tr>
+        <tr><td>1:06:44</td><td>How each drawdown type is calculated</td></tr>
+        <tr><td>1:13:23</td><td>Passing on a trade that can't pay 2:1</td></tr>
+        <tr><td>1:15:30</td><td>Gap trades: hugging 2 StDv vs coming back inside</td></tr>
+        <tr><td>1:17:46</td><td>If you only want runaway days</td></tr>
+        <tr><td>1:21:19</td><td>Exit on a close below the SwPt</td></tr>
+        <tr><td>1:25:26</td><td>Don't trade the middle: the shaded area and the conservative entry</td></tr>
+        <tr><td>1:30:25</td><td>SwPts alone create flat levels</td></tr>
+        <tr><td>1:35:57</td><td>Mark up prior days: V-shapes and flat shelves</td></tr>
+        <tr><td>1:39:39</td><td>Is the session VWAP being respected?</td></tr>
+        <tr><td>1:46:10</td><td>Outlook: 7,500</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="flogo" id="flogo" src="" alt="MarketEye" width="180" height="29">
+    <p>Learn → Prove in Simulation → Trade with Funded Capital. Practice every concept in a simulator before you trade it with real or funded capital.</p>
+    <p>For education only. This is not financial advice, and examples from past sessions do not predict future results.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const boxes=[...document.querySelectorAll('#check input')];
+  const prog=document.getElementById('prog');
+  const KEY='me-qa-261219-check-v1';
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){saved=[]}
+  boxes.forEach((b,i)=>{b.checked=!!saved[i]});
+  const update=()=>{
+    const done=boxes.filter(b=>b.checked).length;
+    prog.textContent=done+' of '+boxes.length+' done';
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}
+  };
+  boxes.forEach(b=>b.addEventListener('change',update));
+  update();
+}
+{
+  const $=id=>document.getElementById(id);
+  const f=(n,d=2)=>(Math.round(n*100)/100).toLocaleString(undefined,{maximumFractionDigits:d});
+  const rr=()=>{
+    const e=parseFloat($('rrE').value),s=parseFloat($('rrS').value),t=parseFloat($('rrT').value),o=$('rrOut');
+    o.className='out';
+    if([e,s,t].some(isNaN)){o.textContent='Enter all three prices.';return}
+    const risk=Math.abs(e-s),rew=Math.abs(t-e);
+    if(risk===0||rew===0||(s-e)*(t-e)>=0){o.textContent='The stop and the target need to be on opposite sides of the entry.';return}
+    const r=rew/risk,side=t>e?'Long':'Short';
+    if(r>=2){o.className='out ok';o.textContent=side+': '+f(risk)+' pts risk for '+f(rew)+' pts. That\'s '+f(r,1)+':1, so it passes the screen.'}
+    else{o.className='out no';o.textContent=side+': '+f(risk)+' pts risk for '+f(rew)+' pts. That\'s '+f(r,1)+':1, so pass. You\'d need the target '+f(risk*2-rew)+' pts further away.'}
+  };
+  ['rrE','rrS','rrT'].forEach(id=>$(id).addEventListener('input',rr));rr();
+  const cons=()=>{
+    const b=parseFloat($('cBig').value),t=parseFloat($('cTot').value),p=parseFloat($('cPct').value),o=$('cOut');
+    o.className='out';
+    if([b,t,p].some(isNaN)||t<=0||p<=0){o.textContent='Enter your largest day, total profit and the program\'s limit.';return}
+    if(b>t){o.textContent='Your largest day can\'t be more than your total profit.';return}
+    const share=b/t*100,need=b/(p/100);
+    if(share<=p){o.className='out ok';o.textContent='Largest day is '+f(share,1)+'% of total. That\'s within the '+f(p,0)+'% limit, so this cycle qualifies.'}
+    else{o.className='out no';o.textContent='Largest day is '+f(share,1)+'% of total, over the '+f(p,0)+'% limit. Total profit needs to reach about $'+f(Math.ceil(need),0)+', so about $'+f(Math.ceil(need-t),0)+' more, before this cycle qualifies.'}
+  };
+  ['cBig','cTot','cPct'].forEach(id=>$(id).addEventListener('input',cons));cons();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>{const f=document.getElementById('flogo'),h=document.querySelector('.logo img');if(f&&h)f.src=h.src}</script>
+</body>
+</html>
