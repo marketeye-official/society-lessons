@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversiones de velas</title>
+<meta name="claude:search" content="Lección de day trading en el gráfico de 1 minuto sobre cinco patrones de reversión de velas obvios: envolventes, línea penetrante y cubierta de nube oscura, martillos, dojis y reversiones de varias barras. Cada patrón tiene infografías alcistas y bajistas con entrada al 50%, stop y objetivo, además de una guía de las herramientas de Posición larga y corta de TradingView. Página de curso azul marino oscuro con acentos cian, como un módulo de curso de trading o una hoja de referencia en español.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D1117;--s:#131E2B;--s2:#0F1923;--b:#1E293B;--ink:#E6EDF3;--mu:#94A3B8;--cy:#38BDF8;--bl:#2563EB;--g:#22C55E;--r:#EF4444;--grad:linear-gradient(90deg,#38BDF8,#2563EB)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Orbitron,"Exo 2",sans-serif;line-height:1.1;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(24px,3.6vw,34px)}h3{font:700 21px/1.25 "Exo 2",sans-serif;margin:1.4em 0 .4em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--cy)}strong{color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--b)}
+section:nth-of-type(even){background:var(--s2)}
+.lede{font-size:18px;color:#CBD5E1}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin:22px 0}
+figure{margin:0;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 14px 10px}
+figcaption{font:600 15px "Exo 2",sans-serif;color:var(--mu);padding:4px 4px 0}
+figcaption b{color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Exo 2",sans-serif}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0 0}
+.spec div{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px}
+.spec h4{margin:0 0 4px;font:700 14px "Exo 2",sans-serif;color:var(--cy)}
+.spec p{margin:0;font-size:15.5px}
+.note{border-left:3px solid var(--cy);background:rgba(56,189,248,.07);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0;max-width:78ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 40px;background:radial-gradient(900px 400px at 85% 0%,rgba(37,99,235,.25),transparent),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font:600 15px "Exo 2",sans-serif;color:var(--cy);margin-bottom:10px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+.glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--s);border:1px solid var(--b);border-radius:16px;padding:18px 14px}
+@media(max-width:520px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.glance div{text-align:center;font:600 13.5px/1.25 "Exo 2",sans-serif;color:var(--mu)}
+.glance svg{margin-bottom:6px}
+.formula{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;align-items:center;margin-top:10px;padding-top:14px;border-top:1px solid var(--b);font:700 15px "Exo 2",sans-serif}
+.formula span{padding:6px 12px;border-radius:999px;background:#0D1117;border:1px solid var(--b)}
+.formula .t{background:var(--grad);border:0;color:#fff}
+nav.scroll{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding:12px 20px;background:rgba(13,17,23,.92);border-bottom:1px solid var(--b);backdrop-filter:blur(6px);z-index:5}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;justify-content:center}}
+nav a{flex:none;font:600 14px "Exo 2",sans-serif;color:var(--mu);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:#fff;background:var(--s)}
+</style>
+<header>
+ <div class="w hero">
+  <div>
+   <div class="kick">Lección de MarketEye · Acción del precio · Gráfico de 1 minuto</div>
+   <h1>Reversiones de velas: solo las obvias</h1>
+   <p class="lede">Existen docenas de patrones de velas con nombre. Tú necesitas cinco. Aprende a detectarlos en el lugar correcto, espera la confirmación y entra a la mitad de la barra en vez de perseguir el cierre. Todo aquí está pensado para el gráfico de 1 minuto que operamos.</p>
+  </div>
+  <div class="glance" id="glance">
+   <div><svg data-c="g1" viewBox="0 0 150 150"></svg>Envolvente</div>
+   <div><svg data-c="g2" viewBox="0 0 150 150"></svg>Penetrante / nube oscura</div>
+   <div><svg data-c="g3" viewBox="0 0 150 150"></svg>Martillo + confirmación</div>
+   <div><svg data-c="g4" viewBox="0 0 150 150"></svg>Doji + confirmación</div>
+   <div><svg data-c="g5" viewBox="0 0 150 150"></svg>Reversión de varias barras</div>
+   <div class="formula"><span>Patrón</span>+<span>Nivel clave</span>+<span>Confirmación</span>=<span class="t">Un trade que vale la pena planear</span></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll">
+ <a href="#reglas">Las 3 reglas</a><a href="#entrada">La entrada al 50%</a><a href="#envolvente">Envolvente</a><a href="#penetrante">Penetrante</a><a href="#martillo">Martillos</a><a href="#doji">Dojis</a><a href="#varias-barras">Varias barras</a><a href="#tradingview">Herramientas de TradingView</a><a href="#resumen">Hoja de referencia</a><a href="#practica">Práctica</a>
+</nav>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.rules div{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:20px}
+.rules b{display:block;font:800 30px Orbitron,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.rules h3{margin:0 0 6px}.rules p{margin:0;font-size:15.5px;color:#CBD5E1}
+</style>
+<section id="reglas"><div class="w">
+ <h2>Tres reglas antes de que cualquier patrón cuente</h2>
+ <p class="lede">En un gráfico de 1 minuto, estas cinco formas aparecen todo el día. Casi todas son ruido. La forma solo importa cuando se cumplen estas tres.</p>
+ <div class="rules">
+  <div><b>1</b><h3>Primero la ubicación</h3><p>El patrón debe formarse en un nivel clave: un SwPt, una zona caliente (hot zone), el borde de un rango diario proyectado, o donde el precio ya haya reaccionado antes. Sin nivel, no hay trade.</p></div>
+  <div><b>2</b><h3>Después de un movimiento hacia el nivel</h3><p>El precio debe llegar al nivel con cierta intención. Una reversión necesita algo que revertir. En el gráfico de 1 minuto, unas cuantas barras desordenadas acercándose a un nivel no son un movimiento.</p></div>
+  <div><b>3</b><h3>La confirmación cierra el trato</h3><p>Una forma por sí sola es una pregunta. La barra de confirmación es la respuesta. Los martillos y los dojis siempre necesitan una. Las barras envolventes y penetrantes <em>son</em> la confirmación.</p></div>
+ </div>
+ <div class="note"><strong>Una sola vela no cambia tu sesgo.</strong> Para eso todavía se necesitan dos eyecciones. Usa estos patrones para <em>sincronizar entradas</em>: entradas en retroceso a favor de la tendencia en un nivel clave, o entradas de reversión cuando tu sesgo ya cambió. No operes en contra de un mercado en descubrimiento por una sola vela de 1 minuto.</div>
+</div></section>
+
+<style>
+.cmp{display:grid;gap:14px;margin:20px 0;max-width:820px}
+.row{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px}
+.row h4{margin:0 0 10px;font:700 16px "Exo 2",sans-serif;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row h4 em{font-style:normal;font-family:Orbitron,sans-serif}
+.bar{display:flex;height:30px;border-radius:7px;overflow:hidden;font:700 13px "Exo 2",sans-serif}
+.bar i{display:flex;align-items:center;padding:0 10px;font-style:normal;white-space:nowrap}
+.bar .rk{background:rgba(239,68,68,.85)}.bar .rw{background:rgba(34,197,94,.85)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;max-width:820px}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 56px;background:var(--s);border:1px solid var(--b);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font:800 14px/28px Orbitron,sans-serif;text-align:center}
+</style>
+<section id="entrada"><div class="w">
+ <h2>La entrada al 50%: deja que el mercado venga a ti</h2>
+ <p class="lede">Las barras de confirmación fuertes suelen retrocederse en parte antes de que el precio siga su camino. En lugar de comprar o vender al cierre, coloca una orden límite en la <strong>mitad de la barra de confirmación</strong>. Tu stop queda en el mismo lugar, así que tu riesgo se reduce y tu recompensa crece.</p>
+ <div class="cmp">
+  <div class="row"><h4>Entrar al cierre de la barra de confirmación <em style="color:var(--r)">0.67R</em></h4><div class="bar"><i class="rk" style="width:60%">Riesgo 15 pts</i><i class="rw" style="width:40%">Recompensa 10</i></div></div>
+  <div class="row"><h4>Entrar al 50% de la barra de confirmación <em style="color:var(--g)">1.94R</em></h4><div class="bar"><i class="rk" style="width:34%">Riesgo 8.5</i><i class="rw" style="width:66%">Recompensa 16.5</i></div></div>
+ </div>
+ <div class="note"><strong>Por qué esto importa más en el gráfico de 1 minuto:</strong> los stops son de pocos puntos, así que un par de puntos de mejor entrada puede duplicar tu relación riesgo/recompensa. Además, las barras de confirmación de 1 minuto se retroceden constantemente, así que la orden límite al 50% se llena más seguido de lo que crees.</div>
+ <p style="color:var(--mu);font-size:14px">Mismo trade, mismo stop (45), mismo objetivo (70). Números tomados del ejemplo de envolvente alcista más abajo.</p>
+ <h3>¿Qué mitad?</h3>
+ <div class="pair">
+  <figure><svg data-c="midA" viewBox="0 0 460 260"></svg><figcaption><b>Barras normales:</b> la mitad de la barra de confirmación, medida de máximo a mínimo.</figcaption></figure>
+  <figure><svg data-c="midB" viewBox="0 0 460 260"></svg><figcaption><b>Mecha muy larga:</b> si la mecha de rechazo es más larga que la barra de confirmación, usa la mitad de la mecha.</figcaption></figure>
+ </div>
+ <ol class="steps">
+  <li><strong>Mídela.</strong> Traza el Retroceso de Fibonacci (Fib Retracement) de TradingView del máximo al mínimo de la barra y lee el nivel 0.5, o coloca la herramienta de Posición larga/corta directamente en el punto medio.</li>
+  <li><strong>Usa la mitad de la mecha cuando la mecha de rechazo sea larga.</strong> En martillos y dojis de piernas largas, entrar a la mitad de la confirmación te deja con un stop enorme. La mitad de la mecha lo resuelve.</li>
+  <li><strong>Ponle fecha límite.</strong> En el gráfico de 1 minuto, cancela la orden si no se llenó en 3 barras (unos 3 minutos), o si el precio llega a tu primer objetivo sin ti. Un trade perdido no cuesta nada.</li>
+  <li><strong>Nunca persigas el precio.</strong> No muevas tu orden límite hacia el precio por miedo a quedarte fuera. Espera la siguiente oportunidad.</li>
+ </ol>
+</div></section>
+
+<section id="envolvente"><div class="w">
+ <h2>1 · Envolvente alcista y bajista</h2>
+ <p class="lede">El cuerpo de la segunda vela cubre por completo el cuerpo de la primera, en el color contrario. Quien tenía el control acaba de ser superado en una sola barra.</p>
+ <div class="pair">
+  <figure><svg data-c="eng" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Envolvente alcista</b> en soporte: un cuerpo verde grande se traga al último rojo.</figcaption></figure>
+  <figure><svg data-c="eng" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Envolvente bajista</b> en resistencia: un cuerpo rojo grande se traga al último verde.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Es válida cuando</h4><p>Se forma en un nivel clave después de un movimiento hacia él, y el cuerpo envolvente es claramente más grande, no apenas lo cubre.</p></div>
+  <div><h4>Confirmación</h4><p>La barra envolvente es la barra de confirmación. No hace falta otra barra.</p></div>
+  <div><h4>Entrada</h4><p>Orden límite al 50% de la barra envolvente.</p></div>
+  <div><h4>Stop · descártala si</h4><p>Stop unos ticks más allá del extremo del patrón. Descártala en medio de un rango o cuando la barra envolvente es pequeña.</p></div>
+ </div>
+</div></section>
+
+<section id="penetrante"><div class="w">
+ <h2>2 · Línea penetrante y cubierta de nube oscura</h2>
+ <p class="lede">La hermana menor de la envolvente. Después de una barra fuerte, la siguiente cierra de regreso <strong>más allá de la mitad</strong> del cuerpo de esa barra, pero sin atravesarlo por completo. La tendencia se tambalea.</p>
+ <div class="pair">
+  <figure><svg data-c="pie" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Línea penetrante:</b> la barra verde cierra por encima de la mitad del cuerpo rojo grande.</figcaption></figure>
+  <figure><svg data-c="pie" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Cubierta de nube oscura:</b> la barra roja cierra por debajo de la mitad del cuerpo verde grande.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>La única prueba</h4><p>¿La segunda barra cerró más allá del 50% del cuerpo de la primera? Si no, no es el patrón.</p></div>
+  <div><h4>Confirmación</h4><p>La barra penetrante o de nube oscura es la barra de confirmación.</p></div>
+  <div><h4>Entrada</h4><p>Orden límite al 50% de esa barra de confirmación.</p></div>
+  <div><h4>Stop</h4><p>Unos ticks más allá del extremo del patrón.</p></div>
+ </div>
+ <div class="note">Los libros dicen que la segunda barra tiene que abrir con un <em>gap</em> más allá de la primera. En los gráficos intradía de futuros, la siguiente barra casi siempre abre justo en el cierre anterior, así que ignora el gap. Lo que importa es el cierre más allá de la mitad.</div>
+</div></section>
+
+<section id="martillo"><div class="w">
+ <h2>3 · Martillos y martillos invertidos, más confirmación</h2>
+ <p class="lede">Un cuerpo pequeño en un extremo y una mecha larga (al menos el doble del cuerpo) apuntando <em>hacia</em> el nivel. El precio intentó atravesarlo y fue rechazado. La mecha te muestra qué lado perdió.</p>
+ <div class="pair">
+  <figure><svg data-c="ham" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Martillo en soporte:</b> mecha inferior larga, luego una barra verde de confirmación cierra por encima del máximo del martillo.</figcaption></figure>
+  <figure><svg data-c="ham" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Martillo invertido en resistencia:</b> mecha superior larga, luego una barra roja de confirmación cierra por debajo de su mínimo.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Nunca solo</h4><p>Espera una barra de confirmación que cierre más allá del máximo del martillo (alcista) o de su mínimo (bajista).</p></div>
+  <div><h4>Entrada</h4><p>50% de la barra de confirmación. Si la mecha es más larga que la barra de confirmación, como aquí, usa la mitad de la mecha.</p></div>
+  <div><h4>Stop</h4><p>Unos ticks más allá de la punta de la mecha. La mecha es el rechazo; si el precio la atraviesa, te equivocaste.</p></div>
+  <div><h4>Descártalo si</h4><p>La mecha es apenas más grande que el cuerpo, o el martillo se formó en espacio vacío entre niveles.</p></div>
+ </div>
+ <div class="note"><strong>No te preocupes por los nombres.</strong> Los libros llaman estrella fugaz a la vela de mecha superior larga en un techo y martillo invertido en un piso. Ignora eso. Hazte dos preguntas: ¿qué lado fue rechazado?, y ¿la siguiente barra lo confirmó?</div>
+</div></section>
+
+<section id="doji"><div class="w">
+ <h2>4 · Dojis, más confirmación</h2>
+ <p class="lede">Apertura y cierre casi al mismo precio. Un doji no dice nada salvo "nadie tiene el control ahora mismo". En un nivel clave después de un movimiento fuerte, esa pausa vale la pena vigilarla. La barra de confirmación te dice quién ganó.</p>
+ <div class="pair">
+  <figure><svg data-c="doj" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Alcista:</b> doji en soporte, luego una barra verde cierra por encima del máximo del doji.</figcaption></figure>
+  <figure><svg data-c="doj" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Bajista:</b> doji en resistencia, luego una barra roja cierra por debajo del mínimo del doji.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Confirmación</h4><p>La siguiente barra cierra más allá de todo el rango del doji (mechas incluidas) en la dirección de la reversión.</p></div>
+  <div><h4>Entrada</h4><p>50% de la barra de confirmación. En un doji de piernas largas con una mecha larga hacia el nivel, usa la mitad de esa mecha.</p></div>
+  <div><h4>Stop</h4><p>Unos ticks más allá del extremo del doji.</p></div>
+  <div><h4>Descártalo si</h4><p>El mercado lleva un rato imprimiendo barras pequeñas tipo doji. Eso es un rango, no indecisión en un nivel.</p></div>
+ </div>
+</div></section>
+
+<section id="varias-barras"><div class="w">
+ <h2>5 · Reversiones de varias barras</h2>
+ <p class="lede">Una barra grande en la dirección de la tendencia, unas cuantas barras de lado, y luego una barra grande en sentido contrario que cierra más allá del rango lateral. El empuje fue absorbido y después el otro lado tomó el control.</p>
+ <div class="pair">
+  <figure><svg data-c="mb" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Bajista:</b> barra grande al alza, lateral, barra grande a la baja.</figcaption></figure>
+  <figure><svg data-c="mb" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Alcista:</b> barra grande a la baja, lateral, barra grande al alza.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Es válida cuando</h4><p>La barra de reversión es más o menos del tamaño de la primera barra y cierra más allá de toda la sección lateral.</p></div>
+  <div><h4>Entrada</h4><p>Orden límite al 50% de la barra grande de reversión.</p></div>
+  <div><h4>Stop</h4><p>Unos ticks más allá del extremo del rango lateral.</p></div>
+  <div><h4>Descártala si</h4><p>La parte lateral se alarga hasta convertirse en un rango propio. Entonces estás operando una ruptura de rango, no una reversión.</p></div>
+ </div>
+ <div class="note">Cambia al gráfico de 5 minutos y una reversión de varias barras de 1 minuto normalmente <em>es</em> una vela envolvente. Es la misma historia contada en más barras, por eso se gana un lugar en la lista corta. También es una de las reversiones más comunes que verás en el gráfico de 1 minuto.</div>
+</div></section>
+
+<style>
+.tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.tv{grid-template-columns:minmax(0,1fr)}}
+.calc{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin-top:16px}
+.calc h3{margin-top:0}
+.calc .eq{font:700 17px "Exo 2",sans-serif;color:var(--cy);margin:6px 0 10px}
+.calc ul{margin:0;padding-left:20px}
+</style>
+<section id="tradingview"><div class="w">
+ <h2>Planea cada trade con las herramientas de posición de TradingView</h2>
+ <p class="lede">Las herramientas de Posición larga y Posición corta convierten la configuración en números antes de que arriesgues un centavo: entrada, stop, objetivo y relación riesgo/recompensa en un solo dibujo.</p>
+ <div class="pair">
+  <figure><svg data-c="tvL" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Herramienta de Posición larga</b> sobre la configuración de envolvente alcista.</figcaption></figure>
+  <figure><svg data-c="tvL" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Herramienta de Posición corta</b> sobre la configuración de envolvente bajista.</figcaption></figure>
+ </div>
+ <div class="tv">
+  <ol class="steps" style="margin-top:0">
+   <li><strong>Abre la herramienta.</strong> En la barra de dibujo de la izquierda, abre el grupo de herramientas de pronóstico y medición y elige <em>Posición larga</em> (Long Position) o <em>Posición corta</em> (Short Position).</li>
+   <li><strong>Haz clic en tu entrada.</strong> Colócala en el nivel del 50% de la barra de confirmación, o en la mitad de la mecha. Ese es tu precio límite, no el precio actual.</li>
+   <li><strong>Arrastra la caja roja a tu stop:</strong> unos ticks más allá del extremo del patrón.</li>
+   <li><strong>Arrastra la caja verde a tu objetivo:</strong> el siguiente nivel clave o SwPt en la dirección del trade. No inventes un objetivo para que los números se vean bien.</li>
+   <li><strong>Haz doble clic para abrir la configuración.</strong> Ingresa el tamaño de tu cuenta y tu riesgo por trade (en dólares o como % de la cuenta). También puedes escribir los precios exactos de entrada, objetivo y stop.</li>
+   <li><strong>Lee la relación riesgo/recompensa.</strong> Si está por debajo de tu mínimo, descarta el trade. La herramienta te acaba de ahorrar dinero.</li>
+   <li><strong>Guarda tus valores predeterminados.</strong> Usa el menú Plantilla (Template) en la parte inferior de la ventana de configuración para guardar el tamaño de tu cuenta y tu riesgo, para que cada dibujo nuevo empiece con ellos.</li>
+  </ol>
+  <div>
+   <div class="calc">
+    <h3>Calcula el tamaño de futuros tú mismo y luego revisa la herramienta</h3>
+    <div class="eq">Contratos = $ de riesgo ÷ (stop en puntos × $ por punto)</div>
+    <ul>
+     <li>MES = $5 por punto ($1.25 por tick) · ES = $50 por punto</li>
+     <li>Ejemplo: $200 de riesgo, stop de 8.5 puntos en MES → 8.5 × $5 = $42.50 por contrato → $200 ÷ 42.50 = 4.7 → <strong>4 contratos</strong> (siempre redondea hacia abajo)</li>
+    </ul>
+    <p style="margin:10px 0 0;color:var(--mu);font-size:15px">Compara la Cantidad (Qty) de la herramienta con este cálculo. Si no coinciden, tu símbolo o tu configuración están mal. Confía en las matemáticas.</p>
+   </div>
+   <div class="calc">
+    <h3>Practica con la Repetición de barras</h3>
+    <p style="margin:0">Coloca un dibujo de posición y luego avanza con la Repetición de barras (Bar Replay). La herramienta muestra si se tocó primero el objetivo o el stop. Es la forma más rápida de entrenar tu ojo en docenas de configuraciones sin arriesgar capital.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--s);border:1px solid var(--b);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--b);vertical-align:top;font-size:15px}
+th{font:700 14px "Exo 2",sans-serif;color:var(--cy);background:#0F1923}
+td:first-child{font-weight:700;color:#fff}
+tr:last-child td{border-bottom:0}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--b)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--cy);font-weight:600}}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.mist div{background:var(--s);border:1px solid var(--b);border-left:3px solid var(--r);border-radius:10px;padding:12px 16px;font-size:15.5px}
+</style>
+<section id="resumen"><div class="w">
+ <h2>Hoja de referencia</h2>
+ <table class="stack">
+  <thead><tr><th>Patrón</th><th>Confirmación</th><th>Entrada</th><th>Stop</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Patrón">Envolvente</td><td data-l="Confirmación">La propia barra envolvente</td><td data-l="Entrada">50% de la barra envolvente</td><td data-l="Stop">Más allá del extremo del patrón</td></tr>
+   <tr><td data-l="Patrón">Penetrante / nube oscura</td><td data-l="Confirmación">La segunda barra cierra más allá del 50% del cuerpo de la primera</td><td data-l="Entrada">50% de la segunda barra</td><td data-l="Stop">Más allá del extremo del patrón</td></tr>
+   <tr><td data-l="Patrón">Martillo / martillo invertido</td><td data-l="Confirmación">La siguiente barra cierra más allá del máximo o mínimo del martillo</td><td data-l="Entrada">50% de la barra de confirmación, o mitad de la mecha si la mecha es más larga que la barra de confirmación</td><td data-l="Stop">Más allá de la punta de la mecha</td></tr>
+   <tr><td data-l="Patrón">Doji</td><td data-l="Confirmación">La siguiente barra cierra más allá de todo el rango del doji</td><td data-l="Entrada">50% de la barra de confirmación, o mitad de la mecha en un doji de piernas largas</td><td data-l="Stop">Más allá del extremo del doji</td></tr>
+   <tr><td data-l="Patrón">Reversión de varias barras</td><td data-l="Confirmación">Una barra grande cierra más allá del rango lateral</td><td data-l="Entrada">50% de la barra grande de reversión</td><td data-l="Stop">Más allá del rango lateral</td></tr>
+  </tbody>
+ </table>
+ <h3>Los errores que más cuestan</h3>
+ <div class="mist">
+  <div><strong>Operar la forma sin el nivel.</strong> La mayoría de las barras envolventes en medio de un rango no significan nada.</div>
+  <div><strong>Entrar antes de la confirmación.</strong> Un martillo es una pregunta. Espera la respuesta.</div>
+  <div><strong>Perseguir el cierre.</strong> Si la entrada al 50% no se llena, déjala ir.</div>
+  <div><strong>Ir en contra del descubrimiento de precio.</strong> Una vela de reversión contra un mercado de una sola dirección es como se lastiman las cuentas.</div>
+  <div><strong>Stops dentro del patrón.</strong> El stop va más allá del extremo, o el trade no tiene lógica.</div>
+  <div><strong>Operar cada patrón de 1 minuto.</strong> Si tomas cada barra envolvente que ves, estarás en una docena de trades antes de las 10 AM. Espera el nivel.</div>
+  <div><strong>Coleccionar nombres de patrones.</strong> Si no es uno de estos cinco, no lo necesitas.</div>
+ </div>
+</div></section>
+
+<section id="practica"><div class="w">
+ <h2>Tu tarea de práctica</h2>
+ <ol class="steps">
+  <li>Abre un gráfico de MES de 1 minuto en TradingView y marca tus niveles clave de las últimas 5 sesiones.</li>
+  <li>Usa la Repetición de barras en el gráfico de 1 minuto para encontrar <strong>dos ejemplos de cada patrón</strong> que se hayan formado en un nivel clave. Son 10 configuraciones. Ignora los cientos que se formaron en espacio vacío; aprender a ignorarlos es la mitad del ejercicio.</li>
+  <li>Para cada uno, marca la entrada al 50% (o a la mitad de la mecha), el stop y el objetivo con la herramienta de Posición larga o corta.</li>
+  <li>Avanza las barras. Anota si la entrada se llenó, si tocó el objetivo o el stop, y la relación riesgo/recompensa que planeaste.</li>
+  <li>Trae tus 10 gráficos a la sesión de preguntas y respuestas del sábado, y luego lleva la configuración en la que más confíes al simulador antes de operarla con capital.</li>
+ </ol>
+ <p style="color:var(--mu);font-size:14px;margin-top:28px">Los gráficos de esta lección son ilustraciones simplificadas, no datos reales del mercado. Solo con fines educativos, no es asesoría financiera.</p>
+</div></section>
+
+<script>
+{
+const C={g:'#22C55E',r:'#EF4444',cy:'#38BDF8',bl:'#2563EB',mu:'#94A3B8',ink:'#E6EDF3',lv:'rgba(37,99,235,.22)'};
+const F=120;
+const NS='http://www.w3.org/2000/svg';
+const pick=(t,f)=>Array.isArray(t)?t[f?1:0]:t;
+
+const CFG={
+ eng:{bars:[[70,72,63,64],[64,66,57,58],[58,60,50,52],[52,53,47,49],[48,61,46,60],[60,62,53,58],[58,68,57,67],[67,74,66,73]],
+  hi:[3,4],ann:[{z:[44,48.5],t:['Soporte','Resistencia']},{tag:4,a:'top',t:['Envolvente','Envolvente']},
+  {y:53.5,from:4,t:'Entrada 50%',c:'cy'},{y:45,from:3,t:'Stop',c:'r',d:1},{y:70,from:4,t:'Objetivo',c:'g',d:1},{dot:5,p:53.5}]},
+ pie:{bars:[[74,76,68,69],[69,70,63,64],[64,65,59,60],[60,61,47,48],[46,57,45,56],[56,57.5,50.5,55],[55,64,54,63],[63,69,62,68]],
+  hi:[3,4],ann:[{z:[43,47],t:['Soporte','Resistencia']},{y:54,from:3,to:4,t:'',c:'mu',d:1,mid:1},  {y:51,from:4,t:'Entrada 50%',c:'cy'},{y:44,from:3,t:'Stop',c:'r',d:1},{y:68,from:4,t:'Objetivo',c:'g',d:1},{dot:5,p:51}]},
+ ham:{bars:[[72,73,65,66],[66,67,59,60],[60,61,53,52.5],[52,53,38,51],[51,57,50,56],[56,57,49,50],[50,51,44,48],[48,57,47,56],[56,64,55,63]],
+  hi:[3,4],ann:[{z:[37,42],t:['Soporte','Resistencia']},{tag:3,a:'bot',t:['Martillo','Martillo invertido']},{tag:4,a:'top',t:['Confirma','Confirma']},
+  {y:44.5,from:3,t:'Entrada mitad mecha',c:'cy'},{y:36.5,from:3,t:'Stop',c:'r',d:1},{y:63,from:4,t:'Objetivo',c:'g',d:1},{dot:6,p:44.5}]},
+ doj:{bars:[[72,73,65,66],[66,67,59,60],[60,61,52,53],[50,54,46,50.3],[50,59,49,58],[58,59,53.5,57],[57,64,56,63],[63,69,62,68]],
+  hi:[3,4],ann:[{z:[44,48],t:['Soporte','Resistencia']},{tag:3,a:'bot',t:['Doji','Doji']},{tag:4,a:'top',t:['Confirma','Confirma']},
+  {y:54,from:4,t:'Entrada 50%',c:'cy'},{y:45,from:3,t:'Stop',c:'r',d:1},{y:68,from:4,t:'Objetivo',c:'g',d:1},{dot:5,p:54}]},
+ mb:{bars:[[40,46,39,45],[45,50,44,49],[49,66,48,65],[65,67,61,62],[62,66,60,64],[64,67,61,62],[62,65,60,63],[63,64,46,47],[47,55.5,46,52],[52,53,42,43],[43,44,36,37]],
+  hi:[2,7],ann:[{box:[3,6],p:[59.5,67.5],t:['Lateral','Lateral']},  {y:55,from:7,t:'Entrada 50%',c:'cy'},{y:68.5,from:3,t:'Stop',c:'r',d:1},{y:37,from:7,t:'Objetivo',c:'g',d:1},{dot:8,p:55}]},
+ tvL:{bars:[[70,72,63,64],[64,66,57,58],[58,60,50,52],[52,53,47,49],[48,61,46,60],[60,62,53,58],[58,68,57,67],[67,74,66,73]],
+  hi:[],ann:[{pos:5,e:53.5,s:45,t:70}]},
+ midA:{bars:[[60,61,52,53],[50,54,46,50.3],[50,59,49,58]],n:5,H:260,hi:[2],ann:[{y:54,from:2,t:'50%',c:'cy'},{tag:2,a:'top',t:'Barra de confirmación'}]},
+ midB:{bars:[[60,61,52,53],[52,53,30,51],[51,57,50,56]],n:5,H:260,hi:[1],ann:[{y:40.5,from:1,t:'50% de la mecha',c:'cy'},{y:53.5,from:2,t:'50% de la barra',c:'mu',d:1},{tag:1,a:'bot',t:'Mecha larga'}]},
+ g1:{bars:[[60,61,52,53],[52,53,48,49],[48,61,46,60]],mini:1},
+ g2:{bars:[[64,65,59,60],[60,61,47,48],[46,57,45,56]],mini:1},
+ g3:{bars:[[60,61,53,52.5],[52,53,38,51],[51,57,50,56]],mini:1},
+ g4:{bars:[[60,61,52,53],[50,54,46,50.3],[50,59,49,58]],mini:1},
+ g5:{bars:[[49,66,48,65],[65,67,61,62],[62,66,60,64],[64,67,61,62],[63,64,46,47]],mini:1,flip:1}
+};
+
+function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+
+function draw(svg){
+ const cfg=CFG[svg.dataset.c];if(!cfg)return;
+ const flip=svg.dataset.flip==='1'||!!cfg.flip;
+ const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+ const mp=p=>flip?F-p:p;
+ const bars=cfg.bars.map(([o,h,l,c])=>flip?[F-o,F-l,F-h,F-c]:[o,h,l,c]);
+ const ann=cfg.ann||[];
+ const pr=bars.flat();
+ for(const a of ann){if(a.z)pr.push(...a.z.map(mp));if(a.y!=null)pr.push(mp(a.y));if(a.p)pr.push(...[].concat(a.p).map(mp));if(a.pos!=null)pr.push(mp(a.e),mp(a.s),mp(a.t))}
+ let lo=Math.min(...pr),hi=Math.max(...pr);const sp=hi-lo;lo-=sp*.12;hi+=sp*.12;
+ const L=cfg.mini?8:12,R=cfg.mini?8:(cfg.r??132),T=cfg.mini?8:14,B=cfg.mini?8:14;
+ const n=cfg.n||bars.length+1,slot=(W-L-R)/n;
+ const x=i=>L+slot*(i+.5),y=p=>T+(hi-p)/(hi-lo)*(H-T-B);
+ svg.textContent='';
+ for(const i of cfg.hi||[])svg.append(el('rect',{x:x(i)-slot*.48,y:T-4,width:slot*.96,height:H-T-B+8,rx:6,fill:'rgba(56,189,248,.07)'}));
+ for(const a of ann){
+  if(a.z){const [p1,p2]=a.z.map(mp);svg.append(el('rect',{x:L-6,y:y(Math.max(p1,p2)),width:W-L-R+6,height:Math.abs(y(p1)-y(p2)),fill:C.lv}));
+   const top=flip?y(Math.max(p1,p2))-6:y(Math.min(p1,p2))+15;svg.append(el('text',{x:W-R-4,y:top,fill:'#93C5FD','font-size':13,'font-weight':600,'text-anchor':'end'},pick(a.t,flip)))}
+  if(a.box){const [p1,p2]=a.p.map(mp),x1=x(a.box[0])-slot*.45,x2=x(a.box[1])+slot*.45;
+   svg.append(el('rect',{x:x1,y:y(Math.max(p1,p2)),width:x2-x1,height:Math.abs(y(p1)-y(p2)),fill:'none',stroke:C.mu,'stroke-dasharray':'4 4',rx:4}));
+   svg.append(el('text',{x:(x1+x2)/2,y:flip?y(Math.min(p1,p2))+16:y(Math.max(p1,p2))-6,fill:C.mu,'font-size':13,'text-anchor':'middle'},pick(a.t,flip)))}
+  if(a.pos!=null){const e=mp(a.e),s=mp(a.s),t=mp(a.t),x1=x(a.pos)-slot*.5,x2=W-R;
+   svg.append(el('rect',{x:x1,y:Math.min(y(e),y(t)),width:x2-x1,height:Math.abs(y(e)-y(t)),fill:'rgba(34,197,94,.2)'}));
+   svg.append(el('rect',{x:x1,y:Math.min(y(e),y(s)),width:x2-x1,height:Math.abs(y(e)-y(s)),fill:'rgba(239,68,68,.2)'}))}
+ }
+ bars.forEach(([o,h,l,c],i)=>{const up=c>=o,col=up?C.g:C.r,bw=slot*(cfg.mini?.62:.58);
+  svg.append(el('line',{x1:x(i),x2:x(i),y1:y(h),y2:y(l),stroke:col,'stroke-width':cfg.mini?2:1.8}));
+  const yt=y(Math.max(o,c)),hh=Math.max(2,Math.abs(y(o)-y(c)));
+  svg.append(el('rect',{x:x(i)-bw/2,y:yt-(hh===2?1:0),width:bw,height:hh,fill:col,rx:1.5}))});
+ for(const a of ann){
+  if(a.y!=null){const p=mp(a.y),x1=x(a.from)-slot*.45,x2=a.to!=null?x(a.to)+slot*.45:W-R+2,col=C[a.c]||C.cy;
+   svg.append(el('line',{x1,x2,y1:y(p),y2:y(p),stroke:col,'stroke-width':a.d?1.4:2,'stroke-dasharray':a.d?'5 4':'none'}));
+   if(a.t)svg.append(el('text',{x:x2+5,y:y(p)+4.5,fill:col,'font-size':13,'font-weight':700},a.t))}
+  if(a.tag!=null){const [o,h,l,c]=bars[a.tag];let top=a.a==='top';if(flip)top=!top;
+   const yy=Math.max(13,Math.min(H-4,top?y(h)-8:y(l)+18));
+   svg.append(el('text',{x:x(a.tag),y:yy,fill:C[a.c]||C.ink,'font-size':13,'font-weight':600,'text-anchor':'middle'},pick(a.t,flip)))}
+  if(a.pos!=null){const e=mp(a.e),s=mp(a.s),t=mp(a.t),x1=x(a.pos)-slot*.5,x2=W-R;
+   svg.append(el('line',{x1,x2,y1:y(e),y2:y(e),stroke:C.ink,'stroke-width':1.6}));
+   const lab=(txt,yy,col)=>svg.append(el('text',{x:x2+5,y:yy+4.5,fill:col,'font-size':13,'font-weight':700},txt));
+   lab('Objetivo '+t.toFixed(1),y(t),'#4ADE80');lab('Entrada '+e.toFixed(1),y(e),C.ink);lab('Stop '+s.toFixed(1),y(s),'#F87171');
+   const rr=(Math.abs(t-e)/Math.abs(e-s)).toFixed(2),by=y(e)+(y(s)-y(e))/2;
+   svg.append(el('rect',{x:x2-112,y:by-13,width:106,height:26,rx:6,fill:'#0D1117',stroke:'#334155'}));
+   svg.append(el('text',{x:x2-59,y:by+4.5,fill:C.ink,'font-size':13,'font-weight':700,'text-anchor':'middle'},'R:R '+rr))}
+  if(a.dot!=null){const cx=x(a.dot),cy=y(mp(a.p));svg.append(el('circle',{cx,cy,r:6,fill:'none',stroke:C.cy,'stroke-width':2}));svg.append(el('circle',{cx,cy,r:2.2,fill:C.cy}))}
+ }
+}
+document.querySelectorAll('svg[data-c]').forEach(s=>{try{draw(s)}catch(e){console.error(e)}});
+}
+</script>
+</body>
+</html>
