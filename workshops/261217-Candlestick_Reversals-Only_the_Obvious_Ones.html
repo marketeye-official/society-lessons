@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candlestick reversals</title>
+<meta name="claude:search" content="A 1-minute chart day-trading lesson on five obvious candlestick reversal patterns: engulfing, piercing and dark cloud cover, hammers, dojis and multi-bar reversals. Each pattern has bullish and bearish chart infographics marking a 50% entry, stop and target, plus a guide to TradingView's Long and Short Position tools. Dark navy course page with cyan accents, like a trading course module or cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D1117;--s:#131E2B;--s2:#0F1923;--b:#1E293B;--ink:#E6EDF3;--mu:#94A3B8;--cy:#38BDF8;--bl:#2563EB;--g:#22C55E;--r:#EF4444;--grad:linear-gradient(90deg,#38BDF8,#2563EB)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Orbitron,"Exo 2",sans-serif;line-height:1.1;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(24px,3.6vw,34px)}h3{font:700 21px/1.25 "Exo 2",sans-serif;margin:1.4em 0 .4em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--cy)}strong{color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--b)}
+section:nth-of-type(even){background:var(--s2)}
+.lede{font-size:18px;color:#CBD5E1}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin:22px 0}
+figure{margin:0;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 14px 10px}
+figcaption{font:600 15px "Exo 2",sans-serif;color:var(--mu);padding:4px 4px 0}
+figcaption b{color:var(--ink)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"Exo 2",sans-serif}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0 0}
+.spec div{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px}
+.spec h4{margin:0 0 4px;font:700 14px "Exo 2",sans-serif;color:var(--cy)}
+.spec p{margin:0;font-size:15.5px}
+.note{border-left:3px solid var(--cy);background:rgba(56,189,248,.07);padding:12px 16px;border-radius:0 10px 10px 0;margin:18px 0;max-width:78ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 0 40px;background:radial-gradient(900px 400px at 85% 0%,rgba(37,99,235,.25),transparent),var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kick{font:600 15px "Exo 2",sans-serif;color:var(--cy);margin-bottom:10px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+.glance{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--s);border:1px solid var(--b);border-radius:16px;padding:18px 14px}
+@media(max-width:520px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.glance div{text-align:center;font:600 13.5px/1.25 "Exo 2",sans-serif;color:var(--mu)}
+.glance svg{margin-bottom:6px}
+.formula{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;align-items:center;margin-top:10px;padding-top:14px;border-top:1px solid var(--b);font:700 15px "Exo 2",sans-serif}
+.formula span{padding:6px 12px;border-radius:999px;background:#0D1117;border:1px solid var(--b)}
+.formula .t{background:var(--grad);border:0;color:#fff}
+nav.scroll{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding:12px 20px;background:rgba(13,17,23,.92);border-bottom:1px solid var(--b);backdrop-filter:blur(6px);z-index:5}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;justify-content:center}}
+nav a{flex:none;font:600 14px "Exo 2",sans-serif;color:var(--mu);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:#fff;background:var(--s)}
+</style>
+<header>
+ <div class="w hero">
+  <div>
+   <div class="kick">MarketEye lesson · Price action · 1-minute chart</div>
+   <h1>Candlestick reversals: only the obvious ones</h1>
+   <p class="lede">There are dozens of named candlestick patterns. You need five. Learn to spot them at the right place, wait for confirmation, and enter at the middle of the bar instead of chasing the close. Everything here is built for the 1-minute chart we trade.</p>
+  </div>
+  <div class="glance" id="glance">
+   <div><svg data-c="g1" viewBox="0 0 150 150"></svg>Engulfing</div>
+   <div><svg data-c="g2" viewBox="0 0 150 150"></svg>Piercing / dark cloud</div>
+   <div><svg data-c="g3" viewBox="0 0 150 150"></svg>Hammer + confirm</div>
+   <div><svg data-c="g4" viewBox="0 0 150 150"></svg>Doji + confirm</div>
+   <div><svg data-c="g5" viewBox="0 0 150 150"></svg>Multi-bar reversal</div>
+   <div class="formula"><span>Pattern</span>+<span>Key level</span>+<span>Confirmation</span>=<span class="t">A trade worth planning</span></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll">
+ <a href="#rules">The 3 rules</a><a href="#entry">The 50% entry</a><a href="#engulfing">Engulfing</a><a href="#piercing">Piercing</a><a href="#hammer">Hammers</a><a href="#doji">Dojis</a><a href="#multibar">Multi-bar</a><a href="#tradingview">TradingView tools</a><a href="#cheatsheet">Cheat sheet</a><a href="#practice">Practice</a>
+</nav>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.rules div{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:20px}
+.rules b{display:block;font:800 30px Orbitron,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.rules h3{margin:0 0 6px}.rules p{margin:0;font-size:15.5px;color:#CBD5E1}
+</style>
+<section id="rules"><div class="w">
+ <h2>Three rules before any pattern counts</h2>
+ <p class="lede">On a 1-minute chart, these five shapes print all day long. Almost all of them are noise. The shape only matters when these three line up.</p>
+ <div class="rules">
+  <div><b>1</b><h3>Location first</h3><p>The pattern must form at a key level: a SwPt, a hot zone, a projected daily range edge, or wherever price has already reacted before. No level, no trade.</p></div>
+  <div><b>2</b><h3>After a move into it</h3><p>Price should travel into the level with some intent. A reversal needs something to reverse. On the 1-minute, a few choppy bars drifting into a level is not a move.</p></div>
+  <div><b>3</b><h3>Confirmation closes the deal</h3><p>A shape on its own is a question. The confirmation bar is the answer. Hammers and dojis always need one. Engulfing and piercing bars <em>are</em> the confirmation.</p></div>
+ </div>
+ <div class="note"><strong>One candle doesn't flip your bias.</strong> That still takes two ejections. Use these patterns to <em>time entries</em>: pullback entries in the trend direction at a key level, or reversal entries once your bias has already changed. Don't fade a market in discovery because of a single 1-minute candle.</div>
+</div></section>
+
+<style>
+.cmp{display:grid;gap:14px;margin:20px 0;max-width:820px}
+.row{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:14px 16px}
+.row h4{margin:0 0 10px;font:700 16px "Exo 2",sans-serif;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row h4 em{font-style:normal;font-family:Orbitron,sans-serif}
+.bar{display:flex;height:30px;border-radius:7px;overflow:hidden;font:700 13px "Exo 2",sans-serif}
+.bar i{display:flex;align-items:center;padding:0 10px;font-style:normal;white-space:nowrap}
+.bar .rk{background:rgba(239,68,68,.85)}.bar .rw{background:rgba(34,197,94,.85)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;max-width:820px}
+.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 56px;background:var(--s);border:1px solid var(--b);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:11px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font:800 14px/28px Orbitron,sans-serif;text-align:center}
+</style>
+<section id="entry"><div class="w">
+ <h2>The 50% entry: let the market come to you</h2>
+ <p class="lede">Strong confirmation bars usually get partly retraced before price moves on. Instead of buying or selling at the close, put a limit order at the <strong>middle of the confirmation bar</strong>. Your stop stays in the same place, so your risk shrinks and your reward grows.</p>
+ <div class="cmp">
+  <div class="row"><h4>Enter at the close of the confirmation bar <em style="color:var(--r)">0.67R</em></h4><div class="bar"><i class="rk" style="width:60%">Risk 15 pts</i><i class="rw" style="width:40%">Reward 10</i></div></div>
+  <div class="row"><h4>Enter at 50% of the confirmation bar <em style="color:var(--g)">1.94R</em></h4><div class="bar"><i class="rk" style="width:34%">Risk 8.5</i><i class="rw" style="width:66%">Reward 16.5</i></div></div>
+ </div>
+ <div class="note"><strong>Why this matters more on the 1-minute:</strong> stops are only a few points, so a couple of points of better entry can double your R:R. 1-minute confirmation bars also get retraced into constantly, so the 50% limit fills more often than you'd expect.</div>
+ <p style="color:var(--mu);font-size:14px">Same trade, same stop (45), same target (70). Numbers taken from the bullish engulfing example below.</p>
+ <h3>Which middle?</h3>
+ <div class="pair">
+  <figure><svg data-c="midA" viewBox="0 0 460 260"></svg><figcaption><b>Normal bars:</b> middle of the confirmation bar, measured high to low.</figcaption></figure>
+  <figure><svg data-c="midB" viewBox="0 0 460 260"></svg><figcaption><b>Really long wick:</b> if the rejection wick is longer than the confirmation bar, use the middle of the wick instead.</figcaption></figure>
+ </div>
+ <ol class="steps">
+  <li><strong>Measure it.</strong> Draw TradingView's Fib retracement from the bar's high to its low and read the 0.5 level, or drop the Long/Short Position tool right on the midpoint.</li>
+  <li><strong>Use the wick midpoint for long rejection wicks.</strong> On hammers and long-legged dojis, a mid-confirmation entry leaves you with a huge stop. The middle of the wick fixes that.</li>
+  <li><strong>Give it a deadline.</strong> On the 1-minute, cancel the order if it hasn't filled within 3 bars (about 3 minutes), or if price reaches your first target without you. A missed trade costs nothing.</li>
+  <li><strong>Never chase.</strong> Don't move your limit toward price because you're afraid of missing out. Wait for the next setup.</li>
+ </ol>
+</div></section>
+
+<section id="engulfing"><div class="w">
+ <h2>1 · Bullish and bearish engulfing</h2>
+ <p class="lede">The second candle's body completely covers the first candle's body, in the opposite color. Whoever was in control just got overrun in a single bar.</p>
+ <div class="pair">
+  <figure><svg data-c="eng" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Bullish engulfing</b> at support: a big green body swallows the last red one.</figcaption></figure>
+  <figure><svg data-c="eng" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Bearish engulfing</b> at resistance: a big red body swallows the last green one.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Valid when</h4><p>It forms at a key level after a move into it, and the engulfing body is clearly bigger, not barely covering.</p></div>
+  <div><h4>Confirmation</h4><p>The engulfing bar is the confirmation bar. No extra bar needed.</p></div>
+  <div><h4>Entry</h4><p>Limit order at 50% of the engulfing bar.</p></div>
+  <div><h4>Stop · skip it if</h4><p>Stop a few ticks beyond the pattern's extreme. Skip it in the middle of a range or when the engulfing bar is small.</p></div>
+ </div>
+</div></section>
+
+<section id="piercing"><div class="w">
+ <h2>2 · Piercing line and dark cloud cover</h2>
+ <p class="lede">The little brother of engulfing. After a strong bar, the next bar closes back <strong>past the midpoint</strong> of that bar's body but not all the way through it. The trend is wobbling.</p>
+ <div class="pair">
+  <figure><svg data-c="pie" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Piercing line:</b> green bar closes above the middle of the big red body.</figcaption></figure>
+  <figure><svg data-c="pie" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Dark cloud cover:</b> red bar closes below the middle of the big green body.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>The one test</h4><p>Did the second bar close beyond 50% of the first bar's body? If not, it isn't the pattern.</p></div>
+  <div><h4>Confirmation</h4><p>The piercing or dark cloud bar is the confirmation bar.</p></div>
+  <div><h4>Entry</h4><p>Limit order at 50% of that confirmation bar.</p></div>
+  <div><h4>Stop</h4><p>A few ticks beyond the pattern's extreme.</p></div>
+ </div>
+ <div class="note">Textbooks say the second bar has to <em>gap</em> open beyond the first. On intraday futures charts the next bar almost always opens right at the prior close, so ignore the gap. The close past the midpoint is what matters.</div>
+</div></section>
+
+<section id="hammer"><div class="w">
+ <h2>3 · Hammers and inverted hammers, plus confirmation</h2>
+ <p class="lede">A small body at one end and a long wick (at least twice the body) pointing <em>into</em> the level. Price tried to push through and got rejected. The wick shows you which side lost.</p>
+ <div class="pair">
+  <figure><svg data-c="ham" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Hammer at support:</b> long lower wick, then a green confirmation bar closes above the hammer's high.</figcaption></figure>
+  <figure><svg data-c="ham" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Inverted hammer at resistance:</b> long upper wick, then a red confirmation bar closes below its low.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Never alone</h4><p>Wait for a confirmation bar that closes beyond the hammer's high (bullish) or low (bearish).</p></div>
+  <div><h4>Entry</h4><p>50% of the confirmation bar. If the wick is longer than the confirmation bar, as here, use the middle of the wick.</p></div>
+  <div><h4>Stop</h4><p>A few ticks beyond the wick tip. The wick is the rejection, so if price trades through it, you're wrong.</p></div>
+  <div><h4>Skip it if</h4><p>The wick is barely bigger than the body, or the hammer formed in empty space between levels.</p></div>
+ </div>
+ <div class="note"><strong>Don't worry about the names.</strong> Textbooks call the long-upper-wick candle a shooting star at a top and an inverted hammer at a bottom. Ignore that. Ask two questions: which side got rejected, and did the next bar confirm it?</div>
+</div></section>
+
+<section id="doji"><div class="w">
+ <h2>4 · Dojis, plus confirmation</h2>
+ <p class="lede">Open and close at nearly the same price. A doji says nothing except "nobody's in control right now". At a key level after a strong move, that pause is worth watching. The confirmation bar tells you who won.</p>
+ <div class="pair">
+  <figure><svg data-c="doj" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Bullish:</b> doji at support, then a green bar closes above the doji's high.</figcaption></figure>
+  <figure><svg data-c="doj" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Bearish:</b> doji at resistance, then a red bar closes below the doji's low.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Confirmation</h4><p>The next bar closes beyond the doji's full range (wicks included) in the reversal direction.</p></div>
+  <div><h4>Entry</h4><p>50% of the confirmation bar. For a long-legged doji with a long wick into the level, use the middle of that wick.</p></div>
+  <div><h4>Stop</h4><p>A few ticks beyond the doji's extreme.</p></div>
+  <div><h4>Skip it if</h4><p>The market has been printing small, doji-like bars for a while. That's a range, not indecision at a level.</p></div>
+ </div>
+</div></section>
+
+<section id="multibar"><div class="w">
+ <h2>5 · Multi-bar reversals</h2>
+ <p class="lede">A big bar in the trend direction, a handful of bars going sideways, then a big bar the other way that closes beyond the sideways range. The push got absorbed, then the other side took over.</p>
+ <div class="pair">
+  <figure><svg data-c="mb" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Bearish:</b> big up bar, sideways, big down bar.</figcaption></figure>
+  <figure><svg data-c="mb" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Bullish:</b> big down bar, sideways, big up bar.</figcaption></figure>
+ </div>
+ <div class="spec">
+  <div><h4>Valid when</h4><p>The reversal bar is about as big as the first bar and closes beyond the whole sideways section.</p></div>
+  <div><h4>Entry</h4><p>Limit order at 50% of the big reversal bar.</p></div>
+  <div><h4>Stop</h4><p>A few ticks beyond the sideways range's extreme.</p></div>
+  <div><h4>Skip it if</h4><p>The sideways part drags on until it's a range of its own. Then you're trading a range break, not a reversal.</p></div>
+ </div>
+ <div class="note">Flip to the 5-minute chart and a 1-minute multi-bar reversal usually <em>is</em> an engulfing candle. It's the same story told across more bars, which is why it earns a spot on the short list. It's also one of the most common reversals you'll see on the 1-minute.</div>
+</div></section>
+
+<style>
+.tv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.tv{grid-template-columns:minmax(0,1fr)}}
+.calc{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px 20px;margin-top:16px}
+.calc h3{margin-top:0}
+.calc .eq{font:700 17px "Exo 2",sans-serif;color:var(--cy);margin:6px 0 10px}
+.calc ul{margin:0;padding-left:20px}
+</style>
+<section id="tradingview"><div class="w">
+ <h2>Plan every trade with TradingView's position tools</h2>
+ <p class="lede">The Long Position and Short Position tools turn the setup into numbers before you risk a cent: entry, stop, target, and the risk/reward ratio in one drawing.</p>
+ <div class="pair">
+  <figure><svg data-c="tvL" data-flip="0" viewBox="0 0 460 280"></svg><figcaption><b>Long Position tool</b> on the bullish engulfing setup.</figcaption></figure>
+  <figure><svg data-c="tvL" data-flip="1" viewBox="0 0 460 280"></svg><figcaption><b>Short Position tool</b> on the bearish engulfing setup.</figcaption></figure>
+ </div>
+ <div class="tv">
+  <ol class="steps" style="margin-top:0">
+   <li><strong>Open the tool.</strong> In the left drawing toolbar, open the forecasting and measurement group and pick <em>Long Position</em> or <em>Short Position</em>.</li>
+   <li><strong>Click your entry.</strong> Put it on the 50% level of the confirmation bar, or the wick midpoint. That's your limit price, not the current price.</li>
+   <li><strong>Drag the red box to your stop:</strong> a few ticks beyond the pattern's extreme.</li>
+   <li><strong>Drag the green box to your target:</strong> the next key level or SwPt in the trade's direction. Don't invent a target to make the numbers look good.</li>
+   <li><strong>Double-click to open settings.</strong> Enter your account size and your risk per trade (in dollars or as a % of the account). You can also type exact entry, target and stop prices.</li>
+   <li><strong>Read the risk/reward ratio.</strong> If it's below your minimum, skip the trade. The tool just saved you money.</li>
+   <li><strong>Save your defaults.</strong> Use the Template menu at the bottom of the settings window to save your account size and risk, so every new drawing starts with them.</li>
+  </ol>
+  <div>
+   <div class="calc">
+    <h3>Size futures yourself, then check the tool</h3>
+    <div class="eq">Contracts = $ risk ÷ (stop in points × $ per point)</div>
+    <ul>
+     <li>MES = $5 per point ($1.25 per tick) · ES = $50 per point</li>
+     <li>Example: $200 risk, 8.5-point stop on MES → 8.5 × $5 = $42.50 per contract → $200 ÷ 42.50 = 4.7 → <strong>4 contracts</strong> (always round down)</li>
+    </ul>
+    <p style="margin:10px 0 0;color:var(--mu);font-size:15px">Check the tool's Qty against this. If they don't match, your symbol or settings are off. Trust the math.</p>
+   </div>
+   <div class="calc">
+    <h3>Practice with Bar Replay</h3>
+    <p style="margin:0">Place a position drawing, then step forward with Bar Replay. The tool shows whether the target or the stop got hit first. It's the fastest way to test your eye on dozens of setups without risking capital.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--s);border:1px solid var(--b);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--b);vertical-align:top;font-size:15px}
+th{font:700 14px "Exo 2",sans-serif;color:var(--cy);background:#0F1923}
+td:first-child{font-weight:700;color:#fff}
+tr:last-child td{border-bottom:0}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--b)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--cy);font-weight:600}}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.mist div{background:var(--s);border:1px solid var(--b);border-left:3px solid var(--r);border-radius:10px;padding:12px 16px;font-size:15.5px}
+</style>
+<section id="cheatsheet"><div class="w">
+ <h2>Cheat sheet</h2>
+ <table class="stack">
+  <thead><tr><th>Pattern</th><th>Confirmation</th><th>Entry</th><th>Stop</th></tr></thead>
+  <tbody>
+   <tr><td>Engulfing</td><td>The engulfing bar itself</td><td>50% of the engulfing bar</td><td>Beyond the pattern's extreme</td></tr>
+   <tr><td>Piercing / dark cloud</td><td>Second bar closes past 50% of the first bar's body</td><td>50% of the second bar</td><td>Beyond the pattern's extreme</td></tr>
+   <tr><td>Hammer / inverted hammer</td><td>Next bar closes beyond the hammer's high or low</td><td>50% of the confirmation bar, or mid-wick if the wick is longer than the confirmation bar</td><td>Beyond the wick tip</td></tr>
+   <tr><td>Doji</td><td>Next bar closes beyond the doji's full range</td><td>50% of the confirmation bar, or mid-wick on a long-legged doji</td><td>Beyond the doji's extreme</td></tr>
+   <tr><td>Multi-bar reversal</td><td>Big bar closes beyond the sideways range</td><td>50% of the big reversal bar</td><td>Beyond the sideways range</td></tr>
+  </tbody>
+ </table>
+ <h3>Mistakes that cost the most</h3>
+ <div class="mist">
+  <div><strong>Trading the shape without the level.</strong> Most engulfing bars in the middle of a range mean nothing.</div>
+  <div><strong>Jumping in before confirmation.</strong> A hammer is a question. Wait for the answer.</div>
+  <div><strong>Chasing the close.</strong> If the 50% entry doesn't fill, let it go.</div>
+  <div><strong>Fading discovery.</strong> One reversal candle against a one-way market is how accounts get hurt.</div>
+  <div><strong>Stops inside the pattern.</strong> The stop goes beyond the extreme, or the trade has no logic.</div>
+  <div><strong>Trading every 1-minute pattern.</strong> If you take every engulfing bar you see, you'll be in a dozen trades by 10 AM. Wait for the level.</div>
+  <div><strong>Collecting pattern names.</strong> If it isn't one of these five, you don't need it.</div>
+ </div>
+</div></section>
+
+<section id="practice"><div class="w">
+ <h2>Your practice assignment</h2>
+ <ol class="steps">
+  <li>Open an MES 1-minute chart in TradingView and mark your key levels for the last 5 sessions.</li>
+  <li>Use Bar Replay on the 1-minute to find <strong>two examples of each pattern</strong> that formed at a key level. That's 10 setups. Skip the hundreds that formed in empty space; learning to ignore them is half the drill.</li>
+  <li>For each one, mark the 50% entry (or mid-wick), the stop and the target with the Long or Short Position tool.</li>
+  <li>Step forward. Record whether the entry filled, whether it hit the target or the stop, and the R:R you planned.</li>
+  <li>Bring your 10 charts to the Saturday Q&amp;A, then take the setup you trust most into the simulator before you trade it with capital.</li>
+ </ol>
+ <p style="color:var(--mu);font-size:14px;margin-top:28px">The charts in this lesson are simplified illustrations, not real market data. For education only, not financial advice.</p>
+</div></section>
+
+<script>
+{
+const C={g:'#22C55E',r:'#EF4444',cy:'#38BDF8',bl:'#2563EB',mu:'#94A3B8',ink:'#E6EDF3',lv:'rgba(37,99,235,.22)'};
+const F=120;
+const NS='http://www.w3.org/2000/svg';
+const pick=(t,f)=>Array.isArray(t)?t[f?1:0]:t;
+
+const CFG={
+ eng:{bars:[[70,72,63,64],[64,66,57,58],[58,60,50,52],[52,53,47,49],[48,61,46,60],[60,62,53,58],[58,68,57,67],[67,74,66,73]],
+  hi:[3,4],ann:[{z:[44,48.5],t:['Support','Resistance']},{tag:4,a:'top',t:['Engulfing','Engulfing']},
+  {y:53.5,from:4,t:'Entry 50%',c:'cy'},{y:45,from:3,t:'Stop',c:'r',d:1},{y:70,from:4,t:'Target',c:'g',d:1},{dot:5,p:53.5}]},
+ pie:{bars:[[74,76,68,69],[69,70,63,64],[64,65,59,60],[60,61,47,48],[46,57,45,56],[56,57.5,50.5,55],[55,64,54,63],[63,69,62,68]],
+  hi:[3,4],ann:[{z:[43,47],t:['Support','Resistance']},{y:54,from:3,to:4,t:'',c:'mu',d:1,mid:1},  {y:51,from:4,t:'Entry 50%',c:'cy'},{y:44,from:3,t:'Stop',c:'r',d:1},{y:68,from:4,t:'Target',c:'g',d:1},{dot:5,p:51}]},
+ ham:{bars:[[72,73,65,66],[66,67,59,60],[60,61,53,52.5],[52,53,38,51],[51,57,50,56],[56,57,49,50],[50,51,44,48],[48,57,47,56],[56,64,55,63]],
+  hi:[3,4],ann:[{z:[37,42],t:['Support','Resistance']},{tag:3,a:'bot',t:['Hammer','Inverted hammer']},{tag:4,a:'top',t:['Confirm','Confirm']},
+  {y:44.5,from:3,t:'Entry mid-wick',c:'cy'},{y:36.5,from:3,t:'Stop',c:'r',d:1},{y:63,from:4,t:'Target',c:'g',d:1},{dot:6,p:44.5}]},
+ doj:{bars:[[72,73,65,66],[66,67,59,60],[60,61,52,53],[50,54,46,50.3],[50,59,49,58],[58,59,53.5,57],[57,64,56,63],[63,69,62,68]],
+  hi:[3,4],ann:[{z:[44,48],t:['Support','Resistance']},{tag:3,a:'bot',t:['Doji','Doji']},{tag:4,a:'top',t:['Confirm','Confirm']},
+  {y:54,from:4,t:'Entry 50%',c:'cy'},{y:45,from:3,t:'Stop',c:'r',d:1},{y:68,from:4,t:'Target',c:'g',d:1},{dot:5,p:54}]},
+ mb:{bars:[[40,46,39,45],[45,50,44,49],[49,66,48,65],[65,67,61,62],[62,66,60,64],[64,67,61,62],[62,65,60,63],[63,64,46,47],[47,55.5,46,52],[52,53,42,43],[43,44,36,37]],
+  hi:[2,7],ann:[{box:[3,6],p:[59.5,67.5],t:['Sideways','Sideways']},  {y:55,from:7,t:'Entry 50%',c:'cy'},{y:68.5,from:3,t:'Stop',c:'r',d:1},{y:37,from:7,t:'Target',c:'g',d:1},{dot:8,p:55}]},
+ tvL:{bars:[[70,72,63,64],[64,66,57,58],[58,60,50,52],[52,53,47,49],[48,61,46,60],[60,62,53,58],[58,68,57,67],[67,74,66,73]],
+  hi:[],ann:[{pos:5,e:53.5,s:45,t:70}]},
+ midA:{bars:[[60,61,52,53],[50,54,46,50.3],[50,59,49,58]],n:5,H:260,hi:[2],ann:[{y:54,from:2,t:'50%',c:'cy'},{tag:2,a:'top',t:'Confirmation bar'}]},
+ midB:{bars:[[60,61,52,53],[52,53,30,51],[51,57,50,56]],n:5,H:260,hi:[1],ann:[{y:40.5,from:1,t:'50% of wick',c:'cy'},{y:53.5,from:2,t:'50% of bar',c:'mu',d:1},{tag:1,a:'bot',t:'Long wick'}]},
+ g1:{bars:[[60,61,52,53],[52,53,48,49],[48,61,46,60]],mini:1},
+ g2:{bars:[[64,65,59,60],[60,61,47,48],[46,57,45,56]],mini:1},
+ g3:{bars:[[60,61,53,52.5],[52,53,38,51],[51,57,50,56]],mini:1},
+ g4:{bars:[[60,61,52,53],[50,54,46,50.3],[50,59,49,58]],mini:1},
+ g5:{bars:[[49,66,48,65],[65,67,61,62],[62,66,60,64],[64,67,61,62],[63,64,46,47]],mini:1,flip:1}
+};
+
+function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+
+function draw(svg){
+ const cfg=CFG[svg.dataset.c];if(!cfg)return;
+ const flip=svg.dataset.flip==='1'||!!cfg.flip;
+ const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height;
+ const mp=p=>flip?F-p:p;
+ const bars=cfg.bars.map(([o,h,l,c])=>flip?[F-o,F-l,F-h,F-c]:[o,h,l,c]);
+ const ann=cfg.ann||[];
+ const pr=bars.flat();
+ for(const a of ann){if(a.z)pr.push(...a.z.map(mp));if(a.y!=null)pr.push(mp(a.y));if(a.p)pr.push(...[].concat(a.p).map(mp));if(a.pos!=null)pr.push(mp(a.e),mp(a.s),mp(a.t))}
+ let lo=Math.min(...pr),hi=Math.max(...pr);const sp=hi-lo;lo-=sp*.12;hi+=sp*.12;
+ const L=cfg.mini?8:12,R=cfg.mini?8:(cfg.r??112),T=cfg.mini?8:14,B=cfg.mini?8:14;
+ const n=cfg.n||bars.length+1,slot=(W-L-R)/n;
+ const x=i=>L+slot*(i+.5),y=p=>T+(hi-p)/(hi-lo)*(H-T-B);
+ svg.textContent='';
+ // highlights
+ for(const i of cfg.hi||[])svg.append(el('rect',{x:x(i)-slot*.48,y:T-4,width:slot*.96,height:H-T-B+8,rx:6,fill:'rgba(56,189,248,.07)'}));
+ // zones and boxes
+ for(const a of ann){
+  if(a.z){const [p1,p2]=a.z.map(mp);svg.append(el('rect',{x:L-6,y:y(Math.max(p1,p2)),width:W-L-R+6,height:Math.abs(y(p1)-y(p2)),fill:C.lv}));
+   const top=flip?y(Math.max(p1,p2))-6:y(Math.min(p1,p2))+15;svg.append(el('text',{x:W-R-4,y:top,fill:'#93C5FD','font-size':13,'font-weight':600,'text-anchor':'end'},pick(a.t,flip)))}
+  if(a.box){const [p1,p2]=a.p.map(mp),x1=x(a.box[0])-slot*.45,x2=x(a.box[1])+slot*.45;
+   svg.append(el('rect',{x:x1,y:y(Math.max(p1,p2)),width:x2-x1,height:Math.abs(y(p1)-y(p2)),fill:'none',stroke:C.mu,'stroke-dasharray':'4 4',rx:4}));
+   svg.append(el('text',{x:(x1+x2)/2,y:flip?y(Math.min(p1,p2))+16:y(Math.max(p1,p2))-6,fill:C.mu,'font-size':13,'text-anchor':'middle'},pick(a.t,flip)))}
+  if(a.pos!=null){const e=mp(a.e),s=mp(a.s),t=mp(a.t),x1=x(a.pos)-slot*.5,x2=W-R;
+   svg.append(el('rect',{x:x1,y:Math.min(y(e),y(t)),width:x2-x1,height:Math.abs(y(e)-y(t)),fill:'rgba(34,197,94,.2)'}));
+   svg.append(el('rect',{x:x1,y:Math.min(y(e),y(s)),width:x2-x1,height:Math.abs(y(e)-y(s)),fill:'rgba(239,68,68,.2)'}))}
+ }
+ // candles
+ bars.forEach(([o,h,l,c],i)=>{const up=c>=o,col=up?C.g:C.r,bw=slot*(cfg.mini?.62:.58);
+  svg.append(el('line',{x1:x(i),x2:x(i),y1:y(h),y2:y(l),stroke:col,'stroke-width':cfg.mini?2:1.8}));
+  const yt=y(Math.max(o,c)),hh=Math.max(2,Math.abs(y(o)-y(c)));
+  svg.append(el('rect',{x:x(i)-bw/2,y:yt-(hh===2?1:0),width:bw,height:hh,fill:col,rx:1.5}))});
+ // lines, tags, dots
+ for(const a of ann){
+  if(a.y!=null){const p=mp(a.y),x1=x(a.from)-slot*.45,x2=a.to!=null?x(a.to)+slot*.45:W-R+2,col=C[a.c]||C.cy;
+   svg.append(el('line',{x1,x2,y1:y(p),y2:y(p),stroke:col,'stroke-width':a.d?1.4:2,'stroke-dasharray':a.d?'5 4':'none'}));
+   if(a.t)svg.append(el('text',{x:x2+5,y:y(p)+4.5,fill:col,'font-size':13,'font-weight':700},a.t))}
+  if(a.tag!=null){const [o,h,l,c]=bars[a.tag];let top=a.a==='top';if(flip)top=!top;
+   const yy=Math.max(13,Math.min(H-4,top?y(h)-8:y(l)+18));
+   svg.append(el('text',{x:x(a.tag),y:yy,fill:C[a.c]||C.ink,'font-size':13,'font-weight':600,'text-anchor':'middle'},pick(a.t,flip)))}
+  if(a.pos!=null){const e=mp(a.e),s=mp(a.s),t=mp(a.t),x1=x(a.pos)-slot*.5,x2=W-R;
+   svg.append(el('line',{x1,x2,y1:y(e),y2:y(e),stroke:C.ink,'stroke-width':1.6}));
+   const lab=(txt,yy,col)=>svg.append(el('text',{x:x2+5,y:yy+4.5,fill:col,'font-size':13,'font-weight':700},txt));
+   lab('Target '+t.toFixed(1),y(t),'#4ADE80');lab('Entry '+e.toFixed(1),y(e),C.ink);lab('Stop '+s.toFixed(1),y(s),'#F87171');
+   const rr=(Math.abs(t-e)/Math.abs(e-s)).toFixed(2),by=y(e)+(y(s)-y(e))/2;
+   svg.append(el('rect',{x:x2-112,y:by-13,width:106,height:26,rx:6,fill:'#0D1117',stroke:'#334155'}));
+   svg.append(el('text',{x:x2-59,y:by+4.5,fill:C.ink,'font-size':13,'font-weight':700,'text-anchor':'middle'},'R:R '+rr))}
+  if(a.dot!=null){const cx=x(a.dot),cy=y(mp(a.p));svg.append(el('circle',{cx,cy,r:6,fill:'none',stroke:C.cy,'stroke-width':2}));svg.append(el('circle',{cx,cy,r:2.2,fill:C.cy}))}
+ }
+}
+document.querySelectorAll('svg[data-c]').forEach(s=>{try{draw(s)}catch(e){console.error(e)}});
+}
+</script>
+</body>
+</html>
